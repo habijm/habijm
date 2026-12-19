@@ -37,33 +37,33 @@
   <text x="40" y="40" class="label" fill="#9A9AA3" font-size="11">TOP LANGUAGES</text>
   
   <g transform="translate(30, 60)">
-    <rect x="0" y="0" width="271.04" height="40" fill="#C6F135"/><rect x="271.04" y="0" width="192.5" height="40" fill="#B9A8F5"/><rect x="463.54" y="0" width="142.45" height="40" fill="#2E2BFF"/><rect x="605.99" y="0" width="94.71000000000001" height="40" fill="#FF6FB5"/><rect x="700.7" y="0" width="42.35" height="40" fill="#FF6FB5"/><rect x="743.0500000000001" y="0" width="26.950000000000003" height="40" fill="#9A9AA3"/>
+    <rect x="0" y="0" width="192.5" height="40" fill="#B9A8F5"/><rect x="192.5" y="0" width="165.55" height="40" fill="#2E2BFF"/><rect x="358.05" y="0" width="147.07" height="40" fill="#C6F135"/><rect x="505.12" y="0" width="130.13" height="40" fill="#FF6FB5"/><rect x="635.25" y="0" width="77.77" height="40" fill="#FF6FB5"/><rect x="713.02" y="0" width="56.98000000000001" height="40" fill="#9A9AA3"/>
   </g>
   
   
-      <circle cx="40" cy="105" r="6" fill="#C6F135"/>
+      <circle cx="40" cy="105" r="6" fill="#B9A8F5"/>
       <text x="55" y="110" class="text" fill="#FFFFFF" font-size="14">
-        JavaScript <tspan fill="#9A9AA3">35.2%</tspan>
-      </text>
-    
-      <circle cx="290" cy="105" r="6" fill="#B9A8F5"/>
-      <text x="305" y="110" class="text" fill="#FFFFFF" font-size="14">
         PHP <tspan fill="#9A9AA3">25.0%</tspan>
       </text>
     
-      <circle cx="540" cy="105" r="6" fill="#2E2BFF"/>
+      <circle cx="290" cy="105" r="6" fill="#2E2BFF"/>
+      <text x="305" y="110" class="text" fill="#FFFFFF" font-size="14">
+        CSS <tspan fill="#9A9AA3">21.5%</tspan>
+      </text>
+    
+      <circle cx="540" cy="105" r="6" fill="#C6F135"/>
       <text x="555" y="110" class="text" fill="#FFFFFF" font-size="14">
-        CSS <tspan fill="#9A9AA3">18.5%</tspan>
+        JavaScript <tspan fill="#9A9AA3">19.1%</tspan>
       </text>
     
       <circle cx="40" cy="135" r="6" fill="#FF6FB5"/>
       <text x="55" y="140" class="text" fill="#FFFFFF" font-size="14">
-        HTML <tspan fill="#9A9AA3">12.3%</tspan>
+        HTML <tspan fill="#9A9AA3">16.9%</tspan>
       </text>
     
       <circle cx="290" cy="135" r="6" fill="#FF6FB5"/>
       <text x="305" y="140" class="text" fill="#FFFFFF" font-size="14">
-        Blade <tspan fill="#9A9AA3">5.5%</tspan>
+        Blade <tspan fill="#9A9AA3">10.1%</tspan>
       </text>
     
 </svg>
