@@ -7,7 +7,8 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'scripts/generate.mjs'
+      - 'scripts/**'
+      - 'assets/fonts/**'
       - '.github/workflows/wrapped.yml'
 
 permissions:

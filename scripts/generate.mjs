@@ -20,9 +20,11 @@ const RANGE = process.env.RANGE === 'rolling' ? 'rolling' : 'calendar';
 const FEATURED_REPOS = [];
 
 let FONTS_CSS = '';
+let FONT_WEIGHTS = {};
 try {
   const fontsData = JSON.parse(fs.readFileSync(FONTS_FILE, 'utf-8'));
-  FONTS_CSS = fontsData.css;
+  FONTS_CSS = fontsData.css || '';
+  FONT_WEIGHTS = fontsData.weights || {};
 } catch (err) {
   console.warn(`⚠️  Failed to load fonts: ${err.message}`);
 }
@@ -38,9 +40,13 @@ const COLORS = {
   blue: '#2E2BFF',
 };
 
-const ANIMATIONS = `
+function styles(weights = [500, 700, 800]) {
+  const fontCss = weights.every(w => FONT_WEIGHTS[w])
+    ? weights.map(w => FONT_WEIGHTS[w]).join('')
+    : FONTS_CSS;
+  return `
   <style>
-    ${FONTS_CSS}
+    ${fontCss}
     
     .title { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 800; }
     .label { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -54,40 +60,88 @@ const ANIMATIONS = `
     @keyframes scaleY {
       from { transform: scaleY(0); }
     }
+
+    @keyframes scaleX {
+      from { transform: scaleX(0); }
+    }
+
+    @keyframes drawArc {
+      from { stroke-dashoffset: var(--arc-len, 1); }
+    }
+
+    @keyframes heatCell {
+      from { opacity: 0; transform: scale(0.75); }
+    }
     
     @keyframes float {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-6px) rotate(2deg); }
     }
 
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+
+    @keyframes shimmer {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
     .card-anim {
-      animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: fadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .num-anim {
+      animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
     
-    .delay-1 { animation-delay: 0.08s; }
-    .delay-2 { animation-delay: 0.16s; }
-    .delay-3 { animation-delay: 0.24s; }
-    .delay-4 { animation-delay: 0.32s; }
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.12s; }
+    .delay-3 { animation-delay: 0.18s; }
+    .delay-4 { animation-delay: 0.24s; }
+    .delay-5 { animation-delay: 0.30s; }
+    .delay-6 { animation-delay: 0.36s; }
 
     .bar-anim {
       transform-origin: bottom;
       transform-box: fill-box;
-      animation: scaleY 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: scaleY 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .bar-x-anim {
+      transform-origin: left;
+      transform-box: fill-box;
+      animation: scaleX 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .arc-anim {
+      animation: drawArc 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .heat-cell {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: heatCell 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .float-1 { animation: float 8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
     .float-2 { animation: float 10s ease-in-out infinite 1s; transform-box: fill-box; transform-origin: center; }
-    .float-3 { animation: float 12s ease-in-out infinite 2s; transform-box: fill-box; transform-origin: center; }
+    .pulse-dot { animation: pulseDot 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .shimmer-bar { animation: shimmer 6s ease-in-out infinite; }
 
     @media (prefers-reduced-motion: reduce) {
-      .card-anim, .bar-anim, .float-1, .float-2, .float-3 {
+      .card-anim, .num-anim, .bar-anim, .bar-x-anim, .arc-anim, .heat-cell,
+      .float-1, .float-2, .pulse-dot, .shimmer-bar {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
+        stroke-dashoffset: 0 !important;
       }
     }
   </style>
 `;
+}
 
 function escapeXml(unsafe) {
   if (typeof unsafe !== 'string') return '';
@@ -470,17 +524,17 @@ function generateHeader(data, year = new Date().getFullYear()) {
   return `<svg width="830" height="210" xmlns="http://www.w3.org/2000/svg">
   <title>GitHub Wrapped Header</title>
   <desc>GitHub Wrapped ${year} for ${escapeXml(displayName)}</desc>
-  ${ANIMATIONS}
+  ${styles()}
   
   <rect width="830" height="210" fill="${COLORS.bg}" rx="24"/>
   <g class="card-anim">
-    <text x="40" y="44" class="label" fill="${COLORS.textDim}" font-size="12">GITHUB WRAPPED · @${escapeXml(USERNAME).toUpperCase()}</text>
-    <text x="40" y="96" class="title" fill="${COLORS.text}" font-size="${nameSize}">${escapeXml(displayName)}</text>
-    <text x="40" y="138" class="title" fill="${COLORS.lime}" font-size="${wrappedSize}">${escapeXml(wrappedTitle)}</text>
-    <text x="40" y="176" class="text" fill="${COLORS.textDim}" font-size="16">${escapeXml(subtitle)}</text>
+    <text x="40" y="42" class="label" fill="${COLORS.textDim}" font-size="12">GITHUB WRAPPED · @${escapeXml(USERNAME).toUpperCase()}</text>
+    <text x="40" y="92" class="title" fill="${COLORS.text}" font-size="${nameSize}">${escapeXml(displayName)}</text>
+    <text x="40" y="142" class="title" fill="${COLORS.lime}" font-size="${wrappedSize}">${escapeXml(wrappedTitle)}</text>
+    <text x="40" y="180" class="text" fill="${COLORS.textDim}" font-size="16">${escapeXml(subtitle)}</text>
     <circle class="float-1" cx="732" cy="72" r="28" fill="${COLORS.lime}"/>
     <rect class="float-2" x="644" y="114" width="42" height="42" rx="10" fill="${COLORS.pink}"/>
-    <path class="float-3" d="M 738 118 A 30 30 0 0 1 768 148 L 738 148 Z" fill="${COLORS.lavender}"/>
+    <path d="M 738 118 A 30 30 0 0 1 768 148 L 738 148 Z" fill="${COLORS.lavender}"/>
   </g>
 </svg>`;
 }
@@ -525,7 +579,7 @@ function generateStats(contrib, repos) {
   const totalStr = String(contrib.total);
   const totalSize = fitFontSize(totalStr, 112, 48, 40, 800);
   const longestStr = String(contrib.longestStreak);
-  const longestSize = fitFontSize(longestStr, 335, 48, 40, 800);
+  const longestSize = fitFontSize(longestStr, 335, 42, 40, 800);
   const currentStr = String(contrib.currentStreak);
   const currentSize = fitFontSize(currentStr, 135, 44, 40, 800);
   const reposStr = String(repos);
@@ -547,63 +601,64 @@ function generateStats(contrib, repos) {
   return `<svg width="830" height="480" xmlns="http://www.w3.org/2000/svg">
   <title>GitHub Stats (${year})</title>
   <desc>${contrib.total} total contributions, ${contrib.longestStreak} day longest streak, ${contrib.currentStreak} day current streak, ${activeDays} of ${daysElapsed} active days, ${avgPerActiveDay} average per active day, best month ${escapeXml(bestMonthLabel)} (${contrib.bestMonthCount}), best day ${escapeXml(bestDayLabel)} (${contrib.bestDayCount}), ${repos} public repositories.</desc>
-  ${ANIMATIONS}
+  ${styles()}
   
   <rect width="830" height="480" fill="${COLORS.bg}" rx="24"/>
   
   <g class="card-anim delay-1">
     <rect x="24" y="24" width="383" height="142" fill="${COLORS.pink}" rx="24"/>
     <text x="48" y="54" class="label" fill="${COLORS.bg}" font-size="12">CONTRIBUTIONS</text>
-    <text x="48" y="116" class="number" fill="${COLORS.bg}" font-size="${totalSize}">${escapeXml(totalStr)}</text>
+    <text x="48" y="116" class="number num-anim delay-2" fill="${COLORS.bg}" font-size="${totalSize}">${escapeXml(totalStr)}</text>
     ${bars}
   </g>
   
   <g class="card-anim delay-2">
     <rect x="423" y="24" width="383" height="142" fill="${COLORS.lavender}" rx="24"/>
-    <text x="447" y="54" class="label" fill="${COLORS.bg}" font-size="12">LONGEST STREAK</text>
-    <text x="447" y="104" class="number" fill="${COLORS.bg}" font-size="${longestSize}">${escapeXml(longestStr)}</text>
-    <text x="447" y="128" class="text" fill="${COLORS.bg}" font-size="15">consecutive days</text>
+    <text x="447" y="48" class="label" fill="${COLORS.bg}" font-size="12">LONGEST STREAK</text>
+    <text x="447" y="100" class="number num-anim delay-3" fill="${COLORS.bg}" font-size="${longestSize}">${escapeXml(longestStr)}</text>
+    <text x="447" y="128" class="text" fill="${COLORS.bg}" font-size="14">consecutive days</text>
     <text x="447" y="150" class="text" fill="${COLORS.bg}" font-size="14" opacity="0.8">${escapeXml(streakRangeText)}</text>
   </g>
   
   <g class="card-anim delay-3">
     <rect x="24" y="182" width="183" height="134" fill="${COLORS.lime}" rx="24"/>
     <text x="48" y="214" class="label" fill="${COLORS.bg}" font-size="12">CURRENT</text>
-    <text x="48" y="264" class="number" fill="${COLORS.bg}" font-size="${currentSize}">${escapeXml(currentStr)}</text>
+    <circle class="pulse-dot" cx="182" cy="210" r="4" fill="${COLORS.bg}"/>
+    <text x="48" y="264" class="number num-anim delay-4" fill="${COLORS.bg}" font-size="${currentSize}">${escapeXml(currentStr)}</text>
     <text x="48" y="292" class="text" fill="${COLORS.bg}" font-size="14">${escapeXml(plural(contrib.currentStreak, 'active day'))}</text>
   </g>
   
   <g class="card-anim delay-3">
     <rect x="223" y="182" width="184" height="134" fill="${COLORS.orange}" rx="24"/>
     <text x="247" y="214" class="label" fill="${COLORS.bg}" font-size="12">BEST MONTH</text>
-    <text x="247" y="260" class="number" fill="${COLORS.text}" font-size="${bestMonthSize}">${escapeXml(bestMonthLabel)}</text>
+    <text x="247" y="260" class="number num-anim delay-4" fill="${COLORS.text}" font-size="${bestMonthSize}">${escapeXml(bestMonthLabel)}</text>
     <text x="247" y="292" class="text" fill="${COLORS.bg}" font-size="14">${escapeXml(plural(contrib.bestMonthCount, 'contribution'))}</text>
   </g>
   
   <g class="card-anim delay-4">
     <rect x="423" y="182" width="183" height="134" fill="${COLORS.blue}" rx="24"/>
     <text x="447" y="214" class="label" fill="${COLORS.text}" font-size="12">BEST DAY</text>
-    <text x="447" y="260" class="number" fill="${COLORS.text}" font-size="${bestDaySize}">${escapeXml(bestDayLabel)}</text>
+    <text x="447" y="260" class="number num-anim delay-5" fill="${COLORS.text}" font-size="${bestDaySize}">${escapeXml(bestDayLabel)}</text>
     <text x="447" y="292" class="text" fill="${COLORS.text}" font-size="14">${escapeXml(plural(contrib.bestDayCount, 'contribution'))}</text>
   </g>
   
   <g class="card-anim delay-4">
     <rect x="622" y="182" width="184" height="134" fill="${COLORS.pink}" rx="24"/>
     <text x="646" y="214" class="label" fill="${COLORS.bg}" font-size="12">PUBLIC REPOS</text>
-    <text x="646" y="272" class="number" fill="${COLORS.bg}" font-size="${reposSize}">${escapeXml(reposStr)}</text>
+    <text x="646" y="272" class="number num-anim delay-5" fill="${COLORS.bg}" font-size="${reposSize}">${escapeXml(reposStr)}</text>
   </g>
 
-  <g class="card-anim delay-4">
+  <g class="card-anim delay-5">
     <rect x="24" y="332" width="383" height="124" fill="${COLORS.blue}" rx="24"/>
     <text x="48" y="362" class="label" fill="${COLORS.text}" font-size="12">ACTIVE DAYS</text>
-    <text x="48" y="422" class="number" fill="${COLORS.text}" font-size="${activeSize}">${escapeXml(activeStr)}</text>
+    <text x="48" y="422" class="number num-anim delay-6" fill="${COLORS.text}" font-size="${activeSize}">${escapeXml(activeStr)}</text>
     <text x="190" y="418" class="text" fill="${COLORS.text}" font-size="15" opacity="0.88">of ${daysElapsed} days</text>
   </g>
 
-  <g class="card-anim delay-4">
+  <g class="card-anim delay-6">
     <rect x="423" y="332" width="383" height="124" fill="${COLORS.lime}" rx="24"/>
     <text x="447" y="362" class="label" fill="${COLORS.bg}" font-size="12">AVG / ACTIVE DAY</text>
-    <text x="447" y="422" class="number" fill="${COLORS.bg}" font-size="${avgSize}">${escapeXml(avgStr)}</text>
+    <text x="447" y="422" class="number num-anim delay-6" fill="${COLORS.bg}" font-size="${avgSize}">${escapeXml(avgStr)}</text>
     <text x="589" y="418" class="text" fill="${COLORS.bg}" font-size="15" opacity="0.85">contributions / day</text>
   </g>
 </svg>`;
@@ -671,7 +726,7 @@ function generateHeatmap(contrib) {
 
       const x = gridX + w * pitch;
       const y = gridY + d * pitch;
-      cells.push(`<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="3" fill="${levelColors[level]}"/>`);
+      cells.push(`<rect class="heat-cell" style="animation-delay: ${w * 12}ms" x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="3" fill="${levelColors[level]}"/>`);
     }
   }
 
@@ -688,7 +743,7 @@ function generateHeatmap(contrib) {
   return `<svg width="830" height="236" xmlns="http://www.w3.org/2000/svg">
   <title>${escapeXml(titleText)}</title>
   <desc>${contrib.total} contributions across ${contrib.activeDays ?? 0} active days in ${year}</desc>
-  ${ANIMATIONS}
+  ${styles()}
   <rect width="830" height="236" fill="${COLORS.bg}" rx="24"/>
   <g class="card-anim">
     <text x="24" y="38" class="label" fill="${COLORS.textDim}" font-size="12">CONTRIBUTION CALENDAR</text>
@@ -737,7 +792,7 @@ function generateActivity(contrib) {
     let xOff = 44;
     barSvg = activeItems.map((it, idx) => {
       const w = widths[idx];
-      const seg = `<rect x="${xOff}" y="72" width="${w}" height="16" rx="3" fill="${it.color}"/>`;
+      const seg = `<rect class="bar-x-anim" style="animation-delay: ${0.12 + idx * 0.06}s" x="${xOff}" y="72" width="${w}" height="16" rx="3" fill="${it.color}"/>`;
       xOff += w;
       return seg;
     }).join('');
@@ -766,7 +821,7 @@ function generateActivity(contrib) {
     return `
       <text x="443" y="${y}" class="text" fill="${isBest ? COLORS.lime : COLORS.textDim}" font-size="12" font-weight="${isBest ? '700' : '500'}">${day}</text>
       <rect x="488" y="${y - 10}" width="238" height="10" rx="4" fill="#1A1A1F"/>
-      <rect x="488" y="${y - 10}" width="${barW}" height="10" rx="4" fill="${isBest ? COLORS.lime : COLORS.lavender}" opacity="${isBest ? '1' : '0.55'}"/>
+      <rect class="bar-x-anim" style="animation-delay: ${0.18 + idx * 0.05}s" x="488" y="${y - 10}" width="${barW}" height="10" rx="4" fill="${isBest ? COLORS.lime : COLORS.lavender}" opacity="${isBest ? '1' : '0.55'}"/>
       <text x="786" y="${y}" class="text" text-anchor="end" fill="${isBest ? COLORS.lime : COLORS.text}" font-size="12" font-weight="${isBest ? '700' : '500'}">${count}</text>
     `;
   }).join('');
@@ -785,7 +840,7 @@ function generateActivity(contrib) {
   return `<svg width="830" height="${height}" xmlns="http://www.w3.org/2000/svg">
   <title>GitHub Activity (${year})</title>
   <desc>Activity mix: ${mix.commits || 0} commits, ${mix.pullRequests || 0} pull requests, ${mix.issues || 0} issues, ${mix.reviews || 0} reviews, ${mix.newRepos || 0} new repos. Best weekday: ${escapeXml(contrib.bestDay || '—')}.</desc>
-  ${ANIMATIONS}
+  ${styles([500, 700])}
   <rect width="830" height="${height}" fill="${COLORS.bg}" rx="24"/>
   <g class="card-anim delay-1">
     <rect x="24" y="24" width="383" height="240" rx="20" fill="#151519" stroke="#25252D"/>
@@ -857,7 +912,7 @@ function normalizePercentages(languages) {
 
 function generateLanguages(languages) {
   if (languages.length === 0) {
-    return `<svg width="830" height="200" xmlns="http://www.w3.org/2000/svg"><title>Top Languages (0)</title><desc>No language data available</desc>${ANIMATIONS}<rect width="830" height="200" fill="${COLORS.bg}" rx="24"/><text x="24" y="42" class="label" fill="${COLORS.textDim}" font-size="12">TOP LANGUAGES</text><text x="40" y="116" class="text" fill="${COLORS.textDim}" font-size="16">No language data available</text></svg>`;
+    return `<svg width="830" height="200" xmlns="http://www.w3.org/2000/svg"><title>Top Languages (0)</title><desc>No language data available</desc>${styles()}<rect width="830" height="200" fill="${COLORS.bg}" rx="24"/><text x="24" y="42" class="label" fill="${COLORS.textDim}" font-size="12">TOP LANGUAGES</text><text x="40" y="116" class="text" fill="${COLORS.textDim}" font-size="16">No language data available</text></svg>`;
   }
 
   const langColors = {
@@ -873,12 +928,12 @@ function generateLanguages(languages) {
   const r = 64;
   let cumulative = 0;
 
-  const slices = normalized.map(lang => {
-    const pct = lang.pctNum;
+  const slices = normalized.map((lang, i) => {
+    const frac = lang.pctNum / 100;
     const color = langColors[lang.name] || COLORS.textDim;
-    const offset = -cumulative;
-    cumulative += pct;
-    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="24" pathLength="100" stroke-dasharray="${pct} ${Math.max(0, 100 - pct)}" stroke-dashoffset="${offset}"/>`;
+    const angle = -90 + cumulative * 360;
+    cumulative += frac;
+    return `<g transform="rotate(${angle} ${cx} ${cy})"><circle class="arc-anim" style="--arc-len: ${frac}; animation-delay: ${0.1 + i * 0.08}s" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="24" pathLength="1" stroke-dasharray="${frac} 1" stroke-dashoffset="0"/></g>`;
   }).join('');
 
   const legend = normalized.map((lang, i) => {
@@ -888,13 +943,15 @@ function generateLanguages(languages) {
     const displayName = truncateText(lang.name, 420, 14, 500);
     const barMax = 526;
     const barFill = Math.max(4, Math.round((lang.pctNum / 100) * barMax));
+    const barRect = `<rect class="bar-x-anim" style="animation-delay: ${0.14 + i * 0.06}s" x="280" y="${y + 7}" width="${barFill}" height="4" rx="2" fill="${color}"/>`;
+    const barWrapped = i === 0 ? `<g class="shimmer-bar">${barRect}</g>` : barRect;
     return `
-      <g class="card-anim delay-${Math.min(4, (i % 4) + 1)}">
+      <g class="card-anim delay-${Math.min(6, i + 1)}">
         <circle cx="286" cy="${y - 4}" r="5" fill="${color}"/>
         <text x="300" y="${y}" class="text" fill="${COLORS.text}" font-size="14">${escapeXml(displayName)}</text>
         <text x="806" y="${y}" class="text" text-anchor="end" fill="${COLORS.textDim}" font-size="14" font-weight="700">${escapeXml(pctText)}</text>
         <rect x="280" y="${y + 7}" width="${barMax}" height="4" rx="2" fill="#1A1A1F"/>
-        <rect x="280" y="${y + 7}" width="${barFill}" height="4" rx="2" fill="${color}"/>
+        ${barWrapped}
       </g>
     `;
   }).join('');
@@ -905,13 +962,13 @@ function generateLanguages(languages) {
   return `<svg width="830" height="${height}" xmlns="http://www.w3.org/2000/svg">
   <title>Top Languages (${normalized.length})</title>
   <desc>Programming language breakdown: ${escapeXml(descSummary)}</desc>
-  ${ANIMATIONS}
+  ${styles()}
   <rect width="830" height="${height}" fill="${COLORS.bg}" rx="24"/>
   <text x="24" y="42" class="label" fill="${COLORS.textDim}" font-size="12">TOP LANGUAGES</text>
   <g class="card-anim">
     <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1A1A1F" stroke-width="24"/>
-    <g transform="rotate(-90 ${cx} ${cy})">${slices}</g>
-    <text x="${cx}" y="${cy + 4}" class="number" text-anchor="middle" fill="${COLORS.text}" font-size="26">${normalized.length}</text>
+    ${slices}
+    <text x="${cx}" y="${cy + 4}" class="number num-anim delay-2" text-anchor="middle" fill="${COLORS.text}" font-size="26">${normalized.length}</text>
     <text x="${cx}" y="${cy + 22}" class="text" text-anchor="middle" fill="${COLORS.textDim}" font-size="12">${normalized.length === 1 ? 'language' : 'languages'}</text>
   </g>
   ${legend}
@@ -924,7 +981,7 @@ function generateRepos(repos) {
     .slice(0, 4);
 
   if (filteredRepos.length === 0) {
-    return `<svg width="830" height="200" xmlns="http://www.w3.org/2000/svg"><title>Top Repositories (0)</title><desc>No repositories available</desc>${ANIMATIONS}<rect width="830" height="200" fill="${COLORS.bg}" rx="24"/><text x="24" y="42" class="label" fill="${COLORS.textDim}" font-size="12">TOP REPOSITORIES</text><text x="40" y="116" class="text" fill="${COLORS.textDim}" font-size="16">No repositories available</text></svg>`;
+    return `<svg width="830" height="200" xmlns="http://www.w3.org/2000/svg"><title>Top Repositories (0)</title><desc>No repositories available</desc>${styles()}<rect width="830" height="200" fill="${COLORS.bg}" rx="24"/><text x="24" y="42" class="label" fill="${COLORS.textDim}" font-size="12">TOP REPOSITORIES</text><text x="40" y="116" class="text" fill="${COLORS.textDim}" font-size="16">No repositories available</text></svg>`;
   }
 
   const cardColors = [COLORS.lime, COLORS.pink, COLORS.lavender, COLORS.orange];
@@ -990,7 +1047,7 @@ function generateRepos(repos) {
   return `<svg width="830" height="${height}" xmlns="http://www.w3.org/2000/svg">
   <title>Top Repositories (${filteredRepos.length})</title>
   <desc>Featured public repositories: ${escapeXml(descSummary)}</desc>
-  ${ANIMATIONS}
+  ${styles()}
   <rect width="830" height="${height}" fill="${COLORS.bg}" rx="24"/>
   <text x="24" y="42" class="label" fill="${COLORS.textDim}" font-size="12">TOP REPOSITORIES</text>
   ${cards}

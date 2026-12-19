@@ -13,5 +13,8 @@
     "wrapped"
   ],
   "author": "Habi Jiyan Mustaqim",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
 }

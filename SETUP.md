@@ -4,9 +4,11 @@ Auto-generated GitHub profile README with "Wrapped" style statistics cards.
 
 ## Features
 
-- 📊 **Contribution Stats**: Total contributions, streaks, best month/day
-- 💻 **Top Languages**: Language usage breakdown with visual bars
-- 🚀 **Featured Repos**: Showcase of recent active repositories
+- 📊 **Contribution Stats**: Total contributions, streaks, active days, avg/day, best month/day
+- 🟩 **Contribution Heatmap**: 53-week × 7-day activity calendar
+- ⚡ **Activity Mix & Rhythm**: Commits, PRs, issues, reviews, new repos, and weekday rhythm
+- 💻 **Top Languages**: Donut chart + legend with normalized percentages
+- 🚀 **Featured Repos**: 2×2 showcase of recent public repositories with topics
 - 🎨 **Modern Design**: Bento-style cards with vibrant colors
 - 🔄 **Auto-Update**: Daily refresh via GitHub Actions
 
@@ -19,13 +21,17 @@ Auto-generated GitHub profile README with "Wrapped" style statistics cards.
    ```bash
    node scripts/generate.mjs
    ```
+   Useful flags for local testing:
+   - `node scripts/generate.mjs --demo` — generate all cards with built-in demo data (no token required)
+   - `node scripts/generate.mjs --fixture=edge` — generate cards with extreme edge-case data (long names/descriptions, 0 contributions, 1 language, 1 repo)
+   - `node scripts/check-layout.mjs` — verify SVG `<text>` bounding boxes and overlap locally using Playwright
 3. SVG cards will be created in `assets/` folder
 
 ### GitHub Actions
 
 The workflow runs automatically:
 - **Daily** at 00:00 UTC
-- **On push** to `scripts/generate.mjs` or workflow file
+- **On push** to `scripts/**`, `assets/fonts/**`, or `.github/workflows/wrapped.yml`
 - **Manual trigger** via workflow_dispatch
 
 ### GitHub Token Setup
@@ -76,7 +82,7 @@ Edit `scripts/generate.mjs` to customize:
 Inspired by Spotify Wrapped and similar year-in-review designs:
 - Dark theme (`#0D0D0F`)
 - Vibrant accent colors (lime, pink, lavender, orange, blue)
-- Space Grotesk (bold titles) + Space Mono (labels)
+- Plus Jakarta Sans (weights 500, 700, 800, subsetted and embedded)
 - Bento grid layout
 - Mobile-responsive (830px desktop, scales on mobile)
 
@@ -86,12 +92,20 @@ Inspired by Spotify Wrapped and similar year-in-review designs:
 ├── .github/workflows/
 │   └── wrapped.yml          # GitHub Actions workflow
 ├── assets/                  # Generated SVG cards
+│   ├── fonts/               # Subsetted Plus Jakarta Sans fonts & fonts.json
 │   ├── header.svg
 │   ├── stats.svg
+│   ├── heatmap.svg
+│   ├── activity.svg
 │   ├── languages.svg
 │   └── repos.svg
 ├── scripts/
-│   └── generate.mjs         # Card generator
+│   ├── lib/
+│   │   └── text.mjs         # Text measurement, wrapping, and plural helpers
+│   ├── generate.mjs         # Card generator (--demo, --fixture=edge)
+│   ├── prepare-fonts.mjs    # Font subsetter and base64 encoder
+│   └── check-layout.mjs     # Local Playwright SVG layout verifier
+├── preview.html             # Desktop (830px) & mobile (360px) preview
 ├── README.md                # This profile
 └── package.json
 ```
