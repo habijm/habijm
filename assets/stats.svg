@@ -19,9 +19,9 @@
   <g>
     <rect x="20" y="20" width="390" height="140" fill="#FF6FB5" rx="12"/>
     <text x="40" y="50" class="label" fill="#0D0D0F" font-size="11">CONTRIBUTIONS</text>
-    <text x="40" y="95" class="number" fill="#0D0D0F" font-size="52">5</text>
+    <text x="40" y="95" class="number" fill="#0D0D0F" font-size="52">302</text>
     <g transform="translate(40, 110)">
-      <rect x="180" y="100" width="15" height="0" fill="#C6F135" rx="2"/><rect x="203" y="100" width="15" height="0" fill="#C6F135" rx="2"/><rect x="226" y="100" width="15" height="0" fill="#C6F135" rx="2"/><rect x="249" y="100" width="15" height="0" fill="#C6F135" rx="2"/><rect x="272" y="100" width="15" height="0" fill="#C6F135" rx="2"/><rect x="295" y="100" width="15" height="0" fill="#C6F135" rx="2"/><rect x="318" y="100" width="15" height="0" fill="#C6F135" rx="2"/><rect x="341" y="100" width="15" height="0" fill="#C6F135" rx="2"/><rect x="364" y="100" width="15" height="0" fill="#C6F135" rx="2"/><rect x="387" y="100" width="15" height="0" fill="#C6F135" rx="2"/><rect x="410" y="100" width="15" height="0" fill="#C6F135" rx="2"/><rect x="433" y="40" width="15" height="60" fill="#C6F135" rx="2"/>
+      <rect x="180" y="100" width="15" height="0" fill="#C6F135" rx="2"/><rect x="203" y="100" width="15" height="0" fill="#C6F135" rx="2"/><rect x="226" y="96.47058823529412" width="15" height="3.5294117647058822" fill="#C6F135" rx="2"/><rect x="249" y="99.49579831932773" width="15" height="0.5042016806722689" fill="#C6F135" rx="2"/><rect x="272" y="84.87394957983193" width="15" height="15.126050420168067" fill="#C6F135" rx="2"/><rect x="295" y="86.38655462184875" width="15" height="13.61344537815126" fill="#C6F135" rx="2"/><rect x="318" y="100" width="15" height="0" fill="#C6F135" rx="2"/><rect x="341" y="97.47899159663865" width="15" height="2.521008403361345" fill="#C6F135" rx="2"/><rect x="364" y="99.49579831932773" width="15" height="0.5042016806722689" fill="#C6F135" rx="2"/><rect x="387" y="86.89075630252101" width="15" height="13.109243697478991" fill="#C6F135" rx="2"/><rect x="410" y="56.63865546218487" width="15" height="43.36134453781513" fill="#C6F135" rx="2"/><rect x="433" y="40" width="15" height="60" fill="#C6F135" rx="2"/>
     </g>
   </g>
   
@@ -29,7 +29,7 @@
   <g>
     <rect x="420" y="20" width="390" height="140" fill="#B9A8F5" rx="12"/>
     <text x="440" y="50" class="label" fill="#0D0D0F" font-size="11">LONGEST STREAK</text>
-    <text x="440" y="110" class="number" fill="#0D0D0F" font-size="52">1</text>
+    <text x="440" y="110" class="number" fill="#0D0D0F" font-size="52">12</text>
     <text x="440" y="135" class="text" fill="#0D0D0F" font-size="16">days</text>
   </g>
   
@@ -37,7 +37,7 @@
   <g>
     <rect x="20" y="170" width="185" height="130" fill="#C6F135" rx="12"/>
     <text x="40" y="200" class="label" fill="#0D0D0F" font-size="11">CURRENT STREAK</text>
-    <text x="40" y="250" class="number" fill="#0D0D0F" font-size="40">0</text>
+    <text x="40" y="250" class="number" fill="#0D0D0F" font-size="40">1</text>
     <text x="40" y="275" class="text" fill="#0D0D0F" font-size="14">days</text>
   </g>
   
@@ -46,21 +46,21 @@
     <rect x="215" y="170" width="185" height="130" fill="#FF5A1F" rx="12"/>
     <text x="235" y="200" class="label" fill="#FFFFFF" font-size="11">BEST MONTH</text>
     <text x="235" y="245" class="number" fill="#FFFFFF" font-size="28">Dec</text>
-    <text x="235" y="275" class="text" fill="#FFFFFF" font-size="14">5 contributions</text>
+    <text x="235" y="275" class="text" fill="#FFFFFF" font-size="14">119 contributions</text>
   </g>
   
   <!-- Best Day (middle right) -->
   <g>
     <rect x="410" y="170" width="185" height="130" fill="#2E2BFF" rx="12"/>
     <text x="430" y="200" class="label" fill="#FFFFFF" font-size="11">BEST DAY</text>
-    <text x="430" y="245" class="number" fill="#FFFFFF" font-size="24">Sunday</text>
-    <text x="430" y="275" class="text" fill="#FFFFFF" font-size="14">5 contributions</text>
+    <text x="430" y="245" class="number" fill="#FFFFFF" font-size="24">Monday</text>
+    <text x="430" y="275" class="text" fill="#FFFFFF" font-size="14">67 contributions</text>
   </g>
   
   <!-- Public Repos (bottom right) -->
   <g>
     <rect x="605" y="170" width="205" height="130" fill="#FF6FB5" rx="12"/>
     <text x="625" y="200" class="label" fill="#0D0D0F" font-size="11">PUBLIC REPOS</text>
-    <text x="625" y="260" class="number" fill="#0D0D0F" font-size="48">31</text>
+    <text x="625" y="260" class="number" fill="#0D0D0F" font-size="48">30</text>
   </g>
 </svg>

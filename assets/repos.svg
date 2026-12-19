@@ -18,7 +18,7 @@
   
       <g>
         <rect x="30" y="60" width="770" height="80" fill="#C6F135" rx="12"/>
-        <text x="50" y="95" class="number" fill="#0D0D0F" font-size="20">dreamcampus-reactjs</text>
+        <text x="50" y="95" class="number" fill="#0D0D0F" font-size="20">habijm</text>
         <text x="50" y="115" class="text" fill="#0D0D0F" font-size="14" opacity="0.9">
           No description
         </text>
@@ -28,7 +28,7 @@
     
       <g>
         <rect x="30" y="160" width="770" height="80" fill="#FF6FB5" rx="12"/>
-        <text x="50" y="195" class="number" fill="#0D0D0F" font-size="20">taskmanagerapi-expressjs</text>
+        <text x="50" y="195" class="number" fill="#0D0D0F" font-size="20">dreamcampus-reactjs</text>
         <text x="50" y="215" class="text" fill="#0D0D0F" font-size="14" opacity="0.9">
           No description
         </text>
@@ -38,7 +38,7 @@
     
       <g>
         <rect x="30" y="260" width="770" height="80" fill="#B9A8F5" rx="12"/>
-        <text x="50" y="295" class="number" fill="#FFFFFF" font-size="20">react-portofolio</text>
+        <text x="50" y="295" class="number" fill="#FFFFFF" font-size="20">taskmanagerapi-expressjs</text>
         <text x="50" y="315" class="text" fill="#FFFFFF" font-size="14" opacity="0.9">
           No description
         </text>
@@ -48,11 +48,11 @@
     
       <g>
         <rect x="30" y="360" width="770" height="80" fill="#FF5A1F" rx="12"/>
-        <text x="50" y="395" class="number" fill="#FFFFFF" font-size="20">app-antrian</text>
+        <text x="50" y="395" class="number" fill="#FFFFFF" font-size="20">react-portofolio</text>
         <text x="50" y="415" class="text" fill="#FFFFFF" font-size="14" opacity="0.9">
           No description
         </text>
-        <text x="720" y="395" class="text" fill="#FFFFFF" font-size="14">Blade</text>
+        <text x="720" y="395" class="text" fill="#FFFFFF" font-size="14">JavaScript</text>
         <text x="720" y="415" class="text" fill="#FFFFFF" font-size="14">★ 0</text>
       </g>
     
