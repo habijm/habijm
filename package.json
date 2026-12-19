@@ -4,7 +4,9 @@
   "description": "Auto-generated GitHub Wrapped profile README",
   "type": "module",
   "scripts": {
-    "generate": "node scripts/generate.mjs"
+    "generate": "node scripts/generate.mjs",
+    "test": "node scripts/test.mjs",
+    "check-layout": "node scripts/check-layout.mjs"
   },
   "keywords": [
     "github",

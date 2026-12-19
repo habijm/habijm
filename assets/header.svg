@@ -125,7 +125,7 @@
     <text x="40" y="42" class="label" fill="#9A9AA3" font-size="12">GITHUB WRAPPED · @HABIJM</text>
     <text x="40" y="92" class="title" fill="#FFFFFF" font-size="40">Habi Jiyan Mustaqim</text>
     <text x="40" y="142" class="title" fill="#C6F135" font-size="34">2026 Wrapped</text>
-    <text x="40" y="180" class="text" fill="#9A9AA3" font-size="16">Frontend Developer &amp; Data Analytics Enthusiast</text>
+    <text x="40" y="180" class="text" fill="#9A9AA3" font-size="16">Learn from Curiosity.</text>
     <circle class="float-1" cx="732" cy="72" r="28" fill="#C6F135"/>
     <rect class="float-2" x="644" y="114" width="42" height="42" rx="10" fill="#FF6FB5"/>
     <path d="M 738 118 A 30 30 0 0 1 768 148 L 738 148 Z" fill="#B9A8F5"/>

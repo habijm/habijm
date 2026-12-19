@@ -514,7 +514,8 @@ function getPreviousDay(dateStr) {
 
 function generateHeader(data, year = new Date().getFullYear()) {
   const displayName = data.name || USERNAME;
-  const subtitle = truncateText('Frontend Developer & Data Analytics Enthusiast', 580, 16, 500);
+  const rawBio = (data.bio || '').trim();
+  const subtitle = truncateText(rawBio || 'Frontend Developer & Data Analytics Enthusiast', 580, 16, 500);
   // Decorative shapes sit at x >= 644; keep at least 24px gap from text starting at x = 40
   const maxTextWidth = 580;
   const nameSize = fitFontSize(displayName, maxTextWidth, 40, 20, 800);
@@ -886,7 +887,7 @@ function normalizeSegmentWidths(languages, totalWidth = 782, minWidth = 8) {
   return widths;
 }
 
-function normalizePercentages(languages) {
+export function normalizePercentages(languages) {
   if (!languages || languages.length === 0) return [];
   const items = languages.slice(0, 6);
   const totalBytes = items.reduce((s, l) => s + (l.bytes || 0), 0);
