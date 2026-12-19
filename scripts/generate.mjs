@@ -6,8 +6,19 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ASSETS_DIR = path.join(__dirname, '../assets');
-const GITHUB_TOKEN = process.env.GH_STATS_TOKEN || '';
+const DATA_DIR = path.join(__dirname, '../data');
+const CACHE_FILE = path.join(DATA_DIR, 'stats.json');
+const CACHE_TTL = 48 * 60 * 60 * 1000; // 48 hours
+
+const GITHUB_TOKEN = process.env.GH_TOKEN || process.env.GH_STATS_TOKEN || process.env.GITHUB_TOKEN || '';
 const USERNAME = 'habijm';
+
+if (!GITHUB_TOKEN) {
+  console.error('❌ No GitHub token found!');
+  console.error('   Set GH_TOKEN, GH_STATS_TOKEN, or GITHUB_TOKEN environment variable.');
+  console.error('   For private contributions, use a Personal Access Token with read:user scope.');
+  process.exit(1);
+}
 
 // Colors
 const COLORS = {
@@ -44,70 +55,199 @@ function escapeXml(unsafe) {
     .replace(/'/g, '&apos;');
 }
 
-// Fetch GitHub API
-async function fetchGitHub(endpoint, options = {}) {
-  const headers = {
-    'Accept': 'application/vnd.github.v3+json',
-    'User-Agent': 'github-wrapped-generator',
-  };
-  
-  if (GITHUB_TOKEN) {
-    headers['Authorization'] = `token ${GITHUB_TOKEN}`;
+// Fetch GitHub GraphQL API with retry
+async function fetchGraphQL(query, variables = {}) {
+  const maxRetries = 3;
+  let lastError;
+
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    try {
+      const response = await fetch('https://api.github.com/graphql', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${GITHUB_TOKEN}`,
+          'Content-Type': 'application/json',
+          'User-Agent': 'github-wrapped-generator',
+        },
+        body: JSON.stringify({ query, variables }),
+      });
+
+      const remaining = response.headers.get('x-ratelimit-remaining');
+      const reset = response.headers.get('x-ratelimit-reset');
+      const resource = response.headers.get('x-ratelimit-resource') || 'graphql';
+
+      console.log(`Rate limit: ${remaining} requests remaining (${resource})`);
+
+      if (!response.ok) {
+        if (response.status === 403 || response.status === 429) {
+          const resetTime = reset ? new Date(parseInt(reset) * 1000) : null;
+          const waitSeconds = resetTime ? Math.ceil((resetTime - Date.now()) / 1000) : 60;
+          
+          console.warn(`⚠️  Rate limit hit (${response.status}). Reset at ${resetTime?.toISOString() || 'unknown'}`);
+          
+          if (attempt < maxRetries && waitSeconds < 300) {
+            console.log(`   Waiting ${waitSeconds}s before retry ${attempt}/${maxRetries}...`);
+            await sleep(waitSeconds * 1000);
+            continue;
+          }
+        }
+
+        if (response.status >= 500) {
+          const backoff = Math.min(2 ** attempt * 1000, 10000);
+          console.warn(`⚠️  Server error ${response.status}. Retry ${attempt}/${maxRetries} after ${backoff}ms...`);
+          await sleep(backoff);
+          continue;
+        }
+
+        throw new Error(`GitHub API error: ${response.status} ${response.statusText}`);
+      }
+
+      const data = await response.json();
+      
+      if (data.errors) {
+        throw new Error(`GraphQL errors: ${JSON.stringify(data.errors)}`);
+      }
+
+      return data.data;
+      
+    } catch (error) {
+      lastError = error;
+      if (attempt === maxRetries) break;
+      
+      const backoff = Math.min(2 ** attempt * 1000, 10000);
+      console.warn(`⚠️  Attempt ${attempt}/${maxRetries} failed: ${error.message}`);
+      console.log(`   Retrying in ${backoff}ms...`);
+      await sleep(backoff);
+    }
   }
 
-  const url = endpoint.startsWith('http') 
-    ? endpoint 
-    : `https://api.github.com${endpoint}`;
+  throw lastError;
+}
 
-  const response = await fetch(url, { ...options, headers });
-  
-  if (!response.ok) {
-    throw new Error(`GitHub API error: ${response.status} ${response.statusText}`);
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+// Load cached data
+function loadCache() {
+  try {
+    if (fs.existsSync(CACHE_FILE)) {
+      const cached = JSON.parse(fs.readFileSync(CACHE_FILE, 'utf-8'));
+      const age = Date.now() - cached.timestamp;
+      
+      if (age < CACHE_TTL) {
+        console.log(`📦 Cache valid (${Math.round(age / 3600000)}h old)`);
+        return cached.data;
+      }
+      
+      console.log(`📦 Cache expired (${Math.round(age / 3600000)}h old)`);
+    }
+  } catch (err) {
+    console.warn(`⚠️  Failed to load cache: ${err.message}`);
   }
-  
-  return response.json();
+  return null;
 }
 
-// Fetch user data
-async function fetchUserData() {
-  console.log('Fetching user data...');
-  const user = await fetchGitHub(`/users/${USERNAME}`);
-  return {
-    name: user.name || USERNAME,
-    bio: user.bio || '',
-    publicRepos: user.public_repos || 0,
-    followers: user.followers || 0,
-  };
+// Save cache
+function saveCache(data) {
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    fs.writeFileSync(CACHE_FILE, JSON.stringify({
+      timestamp: Date.now(),
+      data,
+    }, null, 2));
+    console.log('💾 Cache saved');
+  } catch (err) {
+    console.warn(`⚠️  Failed to save cache: ${err.message}`);
+  }
 }
 
-// Fetch contribution data for 2026
-async function fetchContributions() {
-  console.log('Fetching contributions...');
-  
+// Fetch all data with single GraphQL query
+async function fetchAllData() {
+  console.log('Fetching GitHub data via GraphQL...');
+
   const now = new Date();
   const year = now.getFullYear();
   const startDate = `${year}-01-01T00:00:00Z`;
   const endDate = `${year}-12-31T23:59:59Z`;
-  
-  // Get events (public activity)
-  const events = await fetchGitHub(`/users/${USERNAME}/events/public?per_page=100`);
-  
-  // Parse contribution calendar from events
-  const contributionsByDate = {};
-  let totalContributions = 0;
-  
-  for (const event of events) {
-    const date = event.created_at.split('T')[0];
-    if (date >= startDate.split('T')[0] && date <= endDate.split('T')[0]) {
-      contributionsByDate[date] = (contributionsByDate[date] || 0) + 1;
-      totalContributions++;
+
+  const query = `
+    query($login: String!, $from: DateTime!, $to: DateTime!) {
+      user(login: $login) {
+        name
+        bio
+        repositories(first: 100, ownerAffiliations: OWNER, isFork: false, orderBy: {field: UPDATED_AT, direction: DESC}) {
+          totalCount
+          nodes {
+            name
+            description
+            stargazerCount
+            primaryLanguage {
+              name
+              color
+            }
+            languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+              edges {
+                size
+                node {
+                  name
+                  color
+                }
+              }
+            }
+          }
+        }
+        contributionsCollection(from: $from, to: $to) {
+          contributionCalendar {
+            totalContributions
+            weeks {
+              contributionDays {
+                contributionCount
+                date
+              }
+            }
+          }
+        }
+      }
     }
-  }
+  `;
+
+  const data = await fetchGraphQL(query, {
+    login: USERNAME,
+    from: startDate,
+    to: endDate,
+  });
+
+  return processData(data.user);
+}
+
+// Process GraphQL response
+function processData(user) {
+  // User info
+  const userData = {
+    name: user.name || USERNAME,
+    bio: user.bio || '',
+    publicRepos: user.repositories.totalCount,
+  };
+
+  // Contributions
+  const calendar = user.contributionsCollection.contributionCalendar;
+  const contributionsByDate = {};
+  
+  calendar.weeks.forEach(week => {
+    week.contributionDays.forEach(day => {
+      if (day.contributionCount > 0) {
+        contributionsByDate[day.date] = day.contributionCount;
+      }
+    });
+  });
+
+  const dates = Object.keys(contributionsByDate).sort();
   
   // Calculate streaks
-  const dates = Object.keys(contributionsByDate).sort();
   let longestStreak = 0;
-  let currentStreak = 0;
   let tempStreak = 0;
   
   for (let i = 0; i < dates.length; i++) {
@@ -119,15 +259,16 @@ async function fetchContributions() {
     }
   }
   longestStreak = Math.max(longestStreak, tempStreak);
-  
+
   // Current streak (from today backwards)
-  const today = now.toISOString().split('T')[0];
+  const today = new Date().toISOString().split('T')[0];
+  let currentStreak = 0;
   let checkDate = today;
   while (contributionsByDate[checkDate]) {
     currentStreak++;
     checkDate = getPreviousDay(checkDate);
   }
-  
+
   // Best month and day
   const byMonth = {};
   const byDay = {};
@@ -138,22 +279,22 @@ async function fetchContributions() {
     byMonth[month] = (byMonth[month] || 0) + count;
     byDay[dayOfWeek] = (byDay[dayOfWeek] || 0) + count;
   }
-  
+
   const bestMonth = Object.entries(byMonth).sort((a, b) => b[1] - a[1])[0] || ['2026-01', 0];
   const bestDay = Object.entries(byDay).sort((a, b) => b[1] - a[1])[0] || [0, 0];
-  
+
   const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  
+
   // Monthly contributions for chart
   const monthlyData = Array(12).fill(0);
   for (const [month, count] of Object.entries(byMonth)) {
     const monthIndex = parseInt(month.split('-')[1]) - 1;
     monthlyData[monthIndex] = count;
   }
-  
-  return {
-    total: totalContributions,
+
+  const contributions = {
+    total: calendar.totalContributions,
     longestStreak,
     currentStreak,
     bestMonth: monthNames[parseInt(bestMonth[0].split('-')[1]) - 1],
@@ -162,6 +303,49 @@ async function fetchContributions() {
     bestDayCount: bestDay[1],
     monthlyData,
   };
+
+  // Languages (aggregate from all repos)
+  const languageTotals = {};
+  user.repositories.nodes.forEach(repo => {
+    repo.languages.edges.forEach(({ size, node }) => {
+      languageTotals[node.name] = (languageTotals[node.name] || 0) + size;
+    });
+  });
+
+  const total = Object.values(languageTotals).reduce((a, b) => a + b, 0);
+  const sorted = Object.entries(languageTotals)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
+
+  const top5Total = sorted.reduce((sum, [, bytes]) => sum + bytes, 0);
+  const otherTotal = total - top5Total;
+
+  const languages = sorted.map(([lang, bytes]) => ({
+    name: lang,
+    percentage: ((bytes / total) * 100).toFixed(1),
+    bytes,
+  }));
+
+  if (otherTotal > 0) {
+    languages.push({
+      name: 'Other',
+      percentage: ((otherTotal / total) * 100).toFixed(1),
+      bytes: otherTotal,
+    });
+  }
+
+  // Top repositories
+  const repos = user.repositories.nodes
+    .filter(r => r.primaryLanguage)
+    .slice(0, 4)
+    .map(r => ({
+      name: r.name,
+      description: r.description || 'No description',
+      language: r.primaryLanguage.name,
+      stars: r.stargazerCount,
+    }));
+
+  return { user: userData, contributions, languages, repos };
 }
 
 function isConsecutiveDay(date1, date2) {
@@ -174,86 +358,6 @@ function getPreviousDay(dateStr) {
   const date = new Date(dateStr);
   date.setDate(date.getDate() - 1);
   return date.toISOString().split('T')[0];
-}
-
-// Fetch languages
-async function fetchLanguages() {
-  console.log('Fetching languages...');
-  
-  const repos = await fetchGitHub(`/users/${USERNAME}/repos?per_page=100&type=owner`);
-  const languageTotals = {};
-  let rateLimitHit = false;
-  
-  for (const repo of repos) {
-    if (repo.fork) continue;
-    
-    // Use repo.language as fallback when rate limited
-    if (rateLimitHit && repo.language) {
-      languageTotals[repo.language] = (languageTotals[repo.language] || 0) + 1000;
-      continue;
-    }
-    
-    try {
-      const langs = await fetchGitHub(`/repos/${USERNAME}/${repo.name}/languages`);
-      for (const [lang, bytes] of Object.entries(langs)) {
-        languageTotals[lang] = (languageTotals[lang] || 0) + bytes;
-      }
-    } catch (err) {
-      if (err.message.includes('403') || err.message.includes('rate limit')) {
-        rateLimitHit = true;
-        if (repo.language) {
-          languageTotals[repo.language] = (languageTotals[repo.language] || 0) + 1000;
-        }
-      }
-    }
-  }
-  
-  const total = Object.values(languageTotals).reduce((a, b) => a + b, 0);
-  
-  if (total === 0) {
-    return [];
-  }
-  
-  const sorted = Object.entries(languageTotals)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 5);
-  
-  const top5Total = sorted.reduce((sum, [, bytes]) => sum + bytes, 0);
-  const otherTotal = total - top5Total;
-  
-  const result = sorted.map(([lang, bytes]) => ({
-    name: lang,
-    percentage: ((bytes / total) * 100).toFixed(1),
-    bytes,
-  }));
-  
-  if (otherTotal > 0) {
-    result.push({
-      name: 'Other',
-      percentage: ((otherTotal / total) * 100).toFixed(1),
-      bytes: otherTotal,
-    });
-  }
-  
-  return result;
-}
-
-// Fetch top repositories
-async function fetchTopRepos() {
-  console.log('Fetching repositories...');
-  
-  const repos = await fetchGitHub(`/users/${USERNAME}/repos?per_page=100&sort=updated&type=owner`);
-  
-  return repos
-    .filter(r => !r.fork && r.language)
-    .slice(0, 4)
-    .map(r => ({
-      name: r.name,
-      description: r.description || 'No description',
-      language: r.language,
-      stars: r.stargazers_count || 0,
-      url: r.html_url,
-    }));
 }
 
 // Generate Header SVG
@@ -389,14 +493,14 @@ function generateLanguages(languages) {
   let xOffset = 0;
   const barWidth = 770;
   const segments = languages.map(lang => {
-    const width = (parseFloat(lang.percentage) / 100) * barWidth;
+    const width = Math.max(4, (parseFloat(lang.percentage) / 100) * barWidth); // Min 4px
     const color = langColors[lang.name] || COLORS.textDim;
     const segment = `<rect x="${xOffset}" y="0" width="${width}" height="40" fill="${color}"/>`;
     xOffset += width;
     return segment;
   }).join('');
   
-  const legend = languages.map((lang, i) => {
+  const legend = languages.slice(0, 5).map((lang, i) => {
     const x = 40 + (i % 3) * 250;
     const y = 110 + Math.floor(i / 3) * 30;
     const color = langColors[lang.name] || COLORS.textDim;
@@ -444,12 +548,18 @@ function generateRepos(repos) {
     const color = cardColors[i % cardColors.length];
     const textColor = (color === COLORS.lime || color === COLORS.pink) ? COLORS.bg : COLORS.text;
     
+    // Truncate description to fit
+    const maxDescLength = 70;
+    const desc = repo.description.length > maxDescLength 
+      ? repo.description.substring(0, maxDescLength) + '...'
+      : repo.description;
+    
     return `
       <g>
         <rect x="30" y="${y}" width="770" height="80" fill="${color}" rx="12"/>
         <text x="50" y="${y + 35}" class="number" fill="${textColor}" font-size="20">${escapeXml(repo.name)}</text>
         <text x="50" y="${y + 55}" class="text" fill="${textColor}" font-size="14" opacity="0.9">
-          ${escapeXml(repo.description.substring(0, 80))}${repo.description.length > 80 ? '...' : ''}
+          ${escapeXml(desc)}
         </text>
         <text x="720" y="${y + 35}" class="text" fill="${textColor}" font-size="14">${escapeXml(repo.language)}</text>
         <text x="720" y="${y + 55}" class="text" fill="${textColor}" font-size="14">★ ${repo.stars}</text>
@@ -472,41 +582,69 @@ function generateRepos(repos) {
 
 // Main function
 async function main() {
+  let allData;
+  
   try {
     console.log('Starting GitHub Wrapped generation...\n');
     
-    // Fetch all data
-    const [user, contributions, languages, repos] = await Promise.all([
-      fetchUserData(),
-      fetchContributions(),
-      fetchLanguages(),
-      fetchTopRepos(),
-    ]);
+    // Try to fetch fresh data
+    try {
+      allData = await fetchAllData();
+      saveCache(allData);
+    } catch (error) {
+      console.error(`❌ Failed to fetch data: ${error.message}`);
+      
+      // Try to use cache
+      const cached = loadCache();
+      if (cached) {
+        console.warn('⚠️  Using cached data due to API failure');
+        allData = cached;
+      } else {
+        console.error('❌ No cache available, cannot generate cards');
+        process.exit(1);
+      }
+    }
     
     console.log('\nGenerating SVG cards...');
     
     // Generate SVGs
-    const header = generateHeader(user);
-    const stats = generateStats(contributions, user.publicRepos);
-    const langs = generateLanguages(languages);
-    const reposCard = generateRepos(repos);
+    const header = generateHeader(allData.user);
+    const stats = generateStats(allData.contributions, allData.user.publicRepos);
+    const langs = generateLanguages(allData.languages);
+    const reposCard = generateRepos(allData.repos);
     
     // Ensure assets directory exists
     if (!fs.existsSync(ASSETS_DIR)) {
       fs.mkdirSync(ASSETS_DIR, { recursive: true });
     }
     
-    // Write files
-    fs.writeFileSync(path.join(ASSETS_DIR, 'header.svg'), header);
-    fs.writeFileSync(path.join(ASSETS_DIR, 'stats.svg'), stats);
-    fs.writeFileSync(path.join(ASSETS_DIR, 'languages.svg'), langs);
-    fs.writeFileSync(path.join(ASSETS_DIR, 'repos.svg'), reposCard);
+    // Write files only if content changed
+    const files = [
+      { name: 'header.svg', content: header },
+      { name: 'stats.svg', content: stats },
+      { name: 'languages.svg', content: langs },
+      { name: 'repos.svg', content: reposCard },
+    ];
     
-    console.log('\n✅ All SVG cards generated successfully!');
-    console.log(`   - ${path.join(ASSETS_DIR, 'header.svg')}`);
-    console.log(`   - ${path.join(ASSETS_DIR, 'stats.svg')}`);
-    console.log(`   - ${path.join(ASSETS_DIR, 'languages.svg')}`);
-    console.log(`   - ${path.join(ASSETS_DIR, 'repos.svg')}`);
+    let changed = false;
+    for (const file of files) {
+      const filePath = path.join(ASSETS_DIR, file.name);
+      const existing = fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf-8') : '';
+      
+      if (existing !== file.content) {
+        fs.writeFileSync(filePath, file.content);
+        console.log(`   ✓ ${file.name} updated`);
+        changed = true;
+      } else {
+        console.log(`   - ${file.name} unchanged`);
+      }
+    }
+    
+    if (changed) {
+      console.log('\n✅ SVG cards generated successfully!');
+    } else {
+      console.log('\n✅ All cards up to date');
+    }
     
   } catch (error) {
     console.error('❌ Error generating wrapped:', error.message);

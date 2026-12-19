@@ -13,6 +13,11 @@ on:
 permissions:
   contents: write
 
+# Prevent concurrent runs
+concurrency:
+  group: github-wrapped
+  cancel-in-progress: false
+
 jobs:
   update-wrapped:
     runs-on: ubuntu-latest
@@ -28,7 +33,9 @@ jobs:
           
       - name: Generate wrapped cards
         env:
-          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
+          # Prefer GH_STATS_TOKEN (PAT with read:user) for private contributions
+          # Fallback to GITHUB_TOKEN (public data only)
+          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
         run: node scripts/generate.mjs
         
       - name: Check for changes
@@ -36,8 +43,10 @@ jobs:
         run: |
           if git diff --quiet assets/; then
             echo "changed=false" >> $GITHUB_OUTPUT
+            echo "No changes to commit"
           else
             echo "changed=true" >> $GITHUB_OUTPUT
+            echo "Changes detected in assets/"
           fi
           
       - name: Commit and push if changed

@@ -28,18 +28,32 @@ The workflow runs automatically:
 - **On push** to `scripts/generate.mjs` or workflow file
 - **Manual trigger** via workflow_dispatch
 
-### Private Contributions (Optional)
+### GitHub Token Setup
 
-To include private repository contributions:
+**GitHub Actions automatically provides `GITHUB_TOKEN`** with public data access. The workflow will use it by default.
 
-1. Create a [Personal Access Token](https://github.com/settings/tokens/new) with `read:user` scope
-2. Add it as a repository secret named `GH_STATS_TOKEN`:
-   - Go to your repo Settings → Secrets and variables → Actions
+**For private contributions** (optional):
+
+1. Create a [Personal Access Token](https://github.com/settings/tokens/new):
+   - Token name: `GitHub Wrapped`
+   - Expiration: 90 days or 1 year
+   - Scopes: **`read:user`** only
+2. Add it as a repository secret:
+   - Go to repo Settings → Secrets and variables → Actions
    - Click "New repository secret"
-   - Name: `GH_STATS_TOKEN`
-   - Value: your token
+   - Name: **`GH_STATS_TOKEN`**
+   - Value: paste your token
+3. The workflow will prefer `GH_STATS_TOKEN` over `GITHUB_TOKEN`
 
-Without the token, only public contributions are counted.
+**Local development**:
+```bash
+export GH_TOKEN="your_token_here"
+node scripts/generate.mjs
+```
+
+**Token comparison**:
+- `GITHUB_TOKEN` (Actions default): 1000 req/hour, public data only
+- `GH_STATS_TOKEN` (PAT): 5000 req/hour, includes private contributions
 
 ## Customization
 

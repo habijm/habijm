@@ -36,12 +36,18 @@ Hi! I'm **Habi Jiyan Mustaqim**, a frontend developer and data analytics enthusi
 
 This profile uses auto-generated GitHub Wrapped cards that update daily via GitHub Actions. Cards are built with Node.js and rendered as static SVG files.
 
+**How it works:**
+- Single GraphQL query fetches all data (contributions, languages, repos)
+- Cache expires after 48 hours; fallback to cache if API fails
+- Uses `GITHUB_TOKEN` by default (public data) or `GH_STATS_TOKEN` for private contributions
+
 **To update locally:**
 ```bash
+export GH_TOKEN="your_github_token"
 node scripts/generate.mjs
 ```
 
 **To include private contributions:**
-Add a GitHub Personal Access Token with `read:user` scope as a repository secret named `GH_STATS_TOKEN`.
+Add a Personal Access Token with `read:user` scope as repository secret `GH_STATS_TOKEN`. See [SETUP.md](SETUP.md) for details.
 
 </details>
