@@ -1,4 +1,4 @@
-<svg width="830" height="200" xmlns="http://www.w3.org/2000/svg">
+<svg width="830" height="210" xmlns="http://www.w3.org/2000/svg">
   <title>GitHub Wrapped Header</title>
   <desc>GitHub Wrapped 2026 for Habi Jiyan Mustaqim</desc>
   
@@ -33,12 +33,10 @@
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
     }
     
     @keyframes scaleY {
       from { transform: scaleY(0); }
-      to { transform: scaleY(1); }
     }
     
     @keyframes float {
@@ -47,8 +45,7 @@
     }
 
     .card-anim {
-      animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      opacity: 0;
+      animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
     
     .delay-1 { animation-delay: 0.08s; }
@@ -59,13 +56,12 @@
     .bar-anim {
       transform-origin: bottom;
       transform-box: fill-box;
-      animation: scaleY 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      transform: scaleY(0);
+      animation: scaleY 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    .float-1 { animation: float 8s ease-in-out infinite; transform-origin: center; }
-    .float-2 { animation: float 10s ease-in-out infinite 1s; transform-origin: center; }
-    .float-3 { animation: float 12s ease-in-out infinite 2s; transform-origin: center; }
+    .float-1 { animation: float 8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .float-2 { animation: float 10s ease-in-out infinite 1s; transform-box: fill-box; transform-origin: center; }
+    .float-3 { animation: float 12s ease-in-out infinite 2s; transform-box: fill-box; transform-origin: center; }
 
     @media (prefers-reduced-motion: reduce) {
       .card-anim, .bar-anim, .float-1, .float-2, .float-3 {
@@ -77,13 +73,14 @@
   </style>
 
   
+  <rect width="830" height="210" fill="#0D0D0F" rx="24"/>
   <g class="card-anim">
-    <rect width="830" height="200" fill="#0D0D0F" rx="24"/>
-    <text x="40" y="50" class="label" fill="#9A9AA3" font-size="12">GITHUB WRAPPED · @HABIJM</text>
-    <text x="40" y="105" class="title" fill="#FFFFFF" font-size="44">Habi Jiyan Mustaqim's 2026 Wrapped</text>
-    <text x="40" y="145" class="text" fill="#9A9AA3" font-size="16">Frontend Developer &amp; Data Analytics Enthusiast</text>
-    <circle class="float-1" cx="720" cy="80" r="28" fill="#C6F135"/>
-    <rect class="float-2" x="660" y="120" width="40" height="40" rx="10" fill="#FF6FB5"/>
-    <path class="float-3" d="M 755 120 A 28 28 0 0 1 783 148 L 755 148 Z" fill="#B9A8F5"/>
+    <text x="40" y="44" class="label" fill="#9A9AA3" font-size="12">GITHUB WRAPPED · @HABIJM</text>
+    <text x="40" y="96" class="title" fill="#FFFFFF" font-size="40">Habi Jiyan Mustaqim</text>
+    <text x="40" y="138" class="title" fill="#C6F135" font-size="34">2026 Wrapped</text>
+    <text x="40" y="176" class="text" fill="#9A9AA3" font-size="16">Frontend Developer &amp; Data Analytics Enthusiast</text>
+    <circle class="float-1" cx="732" cy="72" r="28" fill="#C6F135"/>
+    <rect class="float-2" x="644" y="114" width="42" height="42" rx="10" fill="#FF6FB5"/>
+    <path class="float-3" d="M 738 118 A 30 30 0 0 1 768 148 L 738 148 Z" fill="#B9A8F5"/>
   </g>
 </svg>

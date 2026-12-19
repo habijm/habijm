@@ -1,6 +1,6 @@
-<svg width="830" height="180" xmlns="http://www.w3.org/2000/svg">
-  <title>Top Languages</title>
-  <desc>Most used programming languages</desc>
+<svg width="830" height="284" xmlns="http://www.w3.org/2000/svg">
+  <title>Top Languages (6)</title>
+  <desc>Programming language breakdown: JavaScript 35.3%, PHP 24.7%, CSS 18.8%, HTML 12.3%, Blade 5.4%, Other 3.5%</desc>
   
   <style>
     
@@ -33,12 +33,10 @@
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
     }
     
     @keyframes scaleY {
       from { transform: scaleY(0); }
-      to { transform: scaleY(1); }
     }
     
     @keyframes float {
@@ -47,8 +45,7 @@
     }
 
     .card-anim {
-      animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      opacity: 0;
+      animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
     
     .delay-1 { animation-delay: 0.08s; }
@@ -59,13 +56,12 @@
     .bar-anim {
       transform-origin: bottom;
       transform-box: fill-box;
-      animation: scaleY 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      transform: scaleY(0);
+      animation: scaleY 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    .float-1 { animation: float 8s ease-in-out infinite; transform-origin: center; }
-    .float-2 { animation: float 10s ease-in-out infinite 1s; transform-origin: center; }
-    .float-3 { animation: float 12s ease-in-out infinite 2s; transform-origin: center; }
+    .float-1 { animation: float 8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .float-2 { animation: float 10s ease-in-out infinite 1s; transform-box: fill-box; transform-origin: center; }
+    .float-3 { animation: float 12s ease-in-out infinite 2s; transform-box: fill-box; transform-origin: center; }
 
     @media (prefers-reduced-motion: reduce) {
       .card-anim, .bar-anim, .float-1, .float-2, .float-3 {
@@ -76,38 +72,61 @@
     }
   </style>
 
-  <rect width="830" height="180" fill="#0D0D0F" rx="24"/>
-  <text x="24" y="44" class="label" fill="#9A9AA3" font-size="11">TOP LANGUAGES</text>
-  <g class="card-anim" transform="translate(24, 60)"><rect class="bar-anim" style="animation-delay: 0.1s" x="0" y="0" width="195.5" height="36" rx="4" fill="#B9A8F5"/><rect class="bar-anim" style="animation-delay: 0.18s" x="195.5" y="0" width="168.13" height="36" rx="4" fill="#2E2BFF"/><rect class="bar-anim" style="animation-delay: 0.26s" x="363.63" y="0" width="149.362" height="36" rx="4" fill="#C6F135"/><rect class="bar-anim" style="animation-delay: 0.33999999999999997s" x="512.992" y="0" width="132.158" height="36" rx="4" fill="#FF6FB5"/><rect class="bar-anim" style="animation-delay: 0.42000000000000004s" x="645.15" y="0" width="78.982" height="36" rx="4" fill="#FF6FB5"/><rect class="bar-anim" style="animation-delay: 0.5s" x="724.132" y="0" width="57.86800000000001" height="36" rx="4" fill="#9A9AA3"/></g>
+  <rect width="830" height="284" fill="#0D0D0F" rx="24"/>
+  <text x="24" y="42" class="label" fill="#9A9AA3" font-size="12">TOP LANGUAGES</text>
+  <g class="card-anim">
+    <circle cx="136" cy="152" r="64" fill="none" stroke="#1A1A1F" stroke-width="24"/>
+    <g transform="rotate(-90 136 152)"><circle cx="136" cy="152" r="64" fill="none" stroke="#C6F135" stroke-width="24" pathLength="100" stroke-dasharray="35.3 64.7" stroke-dashoffset="0"/><circle cx="136" cy="152" r="64" fill="none" stroke="#B9A8F5" stroke-width="24" pathLength="100" stroke-dasharray="24.7 75.3" stroke-dashoffset="-35.3"/><circle cx="136" cy="152" r="64" fill="none" stroke="#2E2BFF" stroke-width="24" pathLength="100" stroke-dasharray="18.8 81.2" stroke-dashoffset="-60"/><circle cx="136" cy="152" r="64" fill="none" stroke="#FF6FB5" stroke-width="24" pathLength="100" stroke-dasharray="12.3 87.7" stroke-dashoffset="-78.8"/><circle cx="136" cy="152" r="64" fill="none" stroke="#FF6FB5" stroke-width="24" pathLength="100" stroke-dasharray="5.4 94.6" stroke-dashoffset="-91.1"/><circle cx="136" cy="152" r="64" fill="none" stroke="#9A9AA3" stroke-width="24" pathLength="100" stroke-dasharray="3.5 96.5" stroke-dashoffset="-96.5"/></g>
+    <text x="136" y="156" class="number" text-anchor="middle" fill="#FFFFFF" font-size="26">6</text>
+    <text x="136" y="174" class="text" text-anchor="middle" fill="#9A9AA3" font-size="12">languages</text>
+  </g>
   
       <g class="card-anim delay-1">
-        <circle cx="30" cy="116" r="6" fill="#B9A8F5"/>
-        <text x="48" y="120" class="text" fill="#FFFFFF" font-size="14">PHP <tspan fill="#9A9AA3" font-weight="500">25.0%</tspan></text>
+        <circle cx="286" cy="72" r="5" fill="#C6F135"/>
+        <text x="300" y="76" class="text" fill="#FFFFFF" font-size="14">JavaScript</text>
+        <text x="806" y="76" class="text" text-anchor="end" fill="#9A9AA3" font-size="14" font-weight="700">35.3%</text>
+        <rect x="280" y="83" width="526" height="4" rx="2" fill="#1A1A1F"/>
+        <rect x="280" y="83" width="186" height="4" rx="2" fill="#C6F135"/>
       </g>
     
       <g class="card-anim delay-2">
-        <circle cx="290" cy="116" r="6" fill="#2E2BFF"/>
-        <text x="308" y="120" class="text" fill="#FFFFFF" font-size="14">CSS <tspan fill="#9A9AA3" font-weight="500">21.5%</tspan></text>
+        <circle cx="286" cy="104" r="5" fill="#B9A8F5"/>
+        <text x="300" y="108" class="text" fill="#FFFFFF" font-size="14">PHP</text>
+        <text x="806" y="108" class="text" text-anchor="end" fill="#9A9AA3" font-size="14" font-weight="700">24.7%</text>
+        <rect x="280" y="115" width="526" height="4" rx="2" fill="#1A1A1F"/>
+        <rect x="280" y="115" width="130" height="4" rx="2" fill="#B9A8F5"/>
       </g>
     
       <g class="card-anim delay-3">
-        <circle cx="550" cy="116" r="6" fill="#C6F135"/>
-        <text x="568" y="120" class="text" fill="#FFFFFF" font-size="14">JavaScript <tspan fill="#9A9AA3" font-weight="500">19.1%</tspan></text>
+        <circle cx="286" cy="136" r="5" fill="#2E2BFF"/>
+        <text x="300" y="140" class="text" fill="#FFFFFF" font-size="14">CSS</text>
+        <text x="806" y="140" class="text" text-anchor="end" fill="#9A9AA3" font-size="14" font-weight="700">18.8%</text>
+        <rect x="280" y="147" width="526" height="4" rx="2" fill="#1A1A1F"/>
+        <rect x="280" y="147" width="99" height="4" rx="2" fill="#2E2BFF"/>
       </g>
     
       <g class="card-anim delay-4">
-        <circle cx="30" cy="148" r="6" fill="#FF6FB5"/>
-        <text x="48" y="152" class="text" fill="#FFFFFF" font-size="14">HTML <tspan fill="#9A9AA3" font-weight="500">16.9%</tspan></text>
+        <circle cx="286" cy="168" r="5" fill="#FF6FB5"/>
+        <text x="300" y="172" class="text" fill="#FFFFFF" font-size="14">HTML</text>
+        <text x="806" y="172" class="text" text-anchor="end" fill="#9A9AA3" font-size="14" font-weight="700">12.3%</text>
+        <rect x="280" y="179" width="526" height="4" rx="2" fill="#1A1A1F"/>
+        <rect x="280" y="179" width="65" height="4" rx="2" fill="#FF6FB5"/>
       </g>
     
-      <g class="card-anim delay-5">
-        <circle cx="290" cy="148" r="6" fill="#FF6FB5"/>
-        <text x="308" y="152" class="text" fill="#FFFFFF" font-size="14">Blade <tspan fill="#9A9AA3" font-weight="500">10.1%</tspan></text>
+      <g class="card-anim delay-1">
+        <circle cx="286" cy="200" r="5" fill="#FF6FB5"/>
+        <text x="300" y="204" class="text" fill="#FFFFFF" font-size="14">Blade</text>
+        <text x="806" y="204" class="text" text-anchor="end" fill="#9A9AA3" font-size="14" font-weight="700">5.4%</text>
+        <rect x="280" y="211" width="526" height="4" rx="2" fill="#1A1A1F"/>
+        <rect x="280" y="211" width="28" height="4" rx="2" fill="#FF6FB5"/>
       </g>
     
-      <g class="card-anim delay-6">
-        <circle cx="550" cy="148" r="6" fill="#9A9AA3"/>
-        <text x="568" y="152" class="text" fill="#FFFFFF" font-size="14">Other <tspan fill="#9A9AA3" font-weight="500">7.4%</tspan></text>
+      <g class="card-anim delay-2">
+        <circle cx="286" cy="232" r="5" fill="#9A9AA3"/>
+        <text x="300" y="236" class="text" fill="#FFFFFF" font-size="14">Other</text>
+        <text x="806" y="236" class="text" text-anchor="end" fill="#9A9AA3" font-size="14" font-weight="700">3.5%</text>
+        <rect x="280" y="243" width="526" height="4" rx="2" fill="#1A1A1F"/>
+        <rect x="280" y="243" width="18" height="4" rx="2" fill="#9A9AA3"/>
       </g>
     
 </svg>

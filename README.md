@@ -1,6 +1,10 @@
-<img src="assets/header.svg" alt="Habi Jiyan Mustaqim - GitHub Wrapped 2026 Header" width="830">
+<img src="assets/header.svg" alt="Habi Jiyan Mustaqim - GitHub Wrapped Header" width="830">
 
-<img src="assets/stats.svg" alt="GitHub contribution statistics: 5 total contributions, 1 day longest streak, 0 current streak, best month December with 5 contributions, best day Sunday, 31 public repositories" width="830">
+<img src="assets/stats.svg" alt="GitHub contribution statistics" width="830">
+
+<img src="assets/heatmap.svg" alt="GitHub contribution calendar heatmap" width="830">
+
+<img src="assets/activity.svg" alt="GitHub activity mix and weekday rhythm" width="830">
 
 <img src="assets/languages.svg" alt="Top programming languages used" width="830">
 
