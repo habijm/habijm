@@ -7,6 +7,7 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ASSETS_DIR = path.join(__dirname, '../assets');
 const DATA_DIR = path.join(__dirname, '../data');
+const FONTS_FILE = path.join(__dirname, '../assets/fonts/fonts.json');
 const CACHE_FILE = path.join(DATA_DIR, 'stats.json');
 const CACHE_TTL = 48 * 60 * 60 * 1000; // 48 hours
 
@@ -18,6 +19,18 @@ if (!GITHUB_TOKEN) {
   console.error('   Set GH_TOKEN, GH_STATS_TOKEN, or GITHUB_TOKEN environment variable.');
   console.error('   For private contributions, use a Personal Access Token with read:user scope.');
   process.exit(1);
+}
+
+// Load embedded fonts
+let FONTS_CSS = '';
+try {
+  const fontsData = JSON.parse(fs.readFileSync(FONTS_FILE, 'utf-8'));
+  FONTS_CSS = fontsData.css;
+  console.log(`📝 Loaded Plus Jakarta Sans fonts (~${fontsData.totalKB} KB)`);
+} catch (err) {
+  console.warn(`⚠️  Failed to load fonts: ${err.message}`);
+  console.warn('   Falling back to system fonts');
+  FONTS_CSS = '';
 }
 
 // Colors
@@ -32,15 +45,14 @@ const COLORS = {
   blue: '#2E2BFF',
 };
 
-// Font embeds (Space Grotesk 700 and Space Mono 400 subsets for performance)
-// Using system fallbacks to keep SVG size under control
+// Font embeds (Plus Jakarta Sans embedded base64)
 const FONTS = `
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;family=Space+Mono&amp;display=swap');
-    .title { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 700; }
-    .label { font-family: 'Space Mono', 'Courier New', monospace; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
-    .number { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 700; }
-    .text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    ${FONTS_CSS}
+    .title { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 800; }
+    .label { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .number { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 800; }
+    .text { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 500; }
   </style>
 `;
 
@@ -587,21 +599,35 @@ async function main() {
   try {
     console.log('Starting GitHub Wrapped generation...\n');
     
-    // Try to fetch fresh data
-    try {
-      allData = await fetchAllData();
-      saveCache(allData);
-    } catch (error) {
-      console.error(`❌ Failed to fetch data: ${error.message}`);
-      
-      // Try to use cache
+    // Check cache first if token might be invalid
+    const hasValidToken = GITHUB_TOKEN && GITHUB_TOKEN !== 'dummy_for_test' && GITHUB_TOKEN.length > 10;
+    
+    if (!hasValidToken) {
+      console.warn('⚠️  Using cache (no valid token)');
       const cached = loadCache();
       if (cached) {
-        console.warn('⚠️  Using cached data due to API failure');
         allData = cached;
       } else {
-        console.error('❌ No cache available, cannot generate cards');
+        console.error('❌ No valid token and no cache available');
         process.exit(1);
+      }
+    } else {
+      // Try to fetch fresh data
+      try {
+        allData = await fetchAllData();
+        saveCache(allData);
+      } catch (error) {
+        console.error(`❌ Failed to fetch data: ${error.message}`);
+        
+        // Try to use cache
+        const cached = loadCache();
+        if (cached) {
+          console.warn('⚠️  Using cached data due to API failure');
+          allData = cached;
+        } else {
+          console.error('❌ No cache available, cannot generate cards');
+          process.exit(1);
+        }
       }
     }
     
