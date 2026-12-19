@@ -81,34 +81,34 @@
   
       <g class="card-anim delay-1">
         <rect x="24" y="64" width="782" height="80" fill="#C6F135" rx="20"/>
-        <text x="48" y="98" class="number" fill="#0D0D0F" font-size="19">dreamcampus-reactjs</text>
-        <text x="48" y="120" class="text" fill="#0D0D0F" font-size="14" opacity="0.85">Campus management system built with React and Tailwind CSS</text>
+        <text x="48" y="98" class="number" fill="#0D0D0F" font-size="19">habijm</text>
+        <text x="48" y="120" class="text" fill="#0D0D0F" font-size="14" opacity="0.85">No description available</text>
         <text x="758" y="100" class="text" text-anchor="end" fill="#0D0D0F" font-size="14" font-weight="700">JavaScript</text>
-        <text x="758" y="120" class="text" text-anchor="end" fill="#0D0D0F" font-size="14">★ 4</text>
+        <text x="758" y="120" class="text" text-anchor="end" fill="#0D0D0F" font-size="14">★ 0</text>
       </g>
     
       <g class="card-anim delay-2">
         <rect x="24" y="156" width="782" height="80" fill="#FF6FB5" rx="20"/>
-        <text x="48" y="190" class="number" fill="#0D0D0F" font-size="19">taskmanagerapi-expressjs</text>
-        <text x="48" y="212" class="text" fill="#0D0D0F" font-size="14" opacity="0.85">RESTful API for task management using Express.js and MongoDB</text>
+        <text x="48" y="190" class="number" fill="#0D0D0F" font-size="19">dreamcampus-reactjs</text>
+        <text x="48" y="212" class="text" fill="#0D0D0F" font-size="14" opacity="0.85">No description available</text>
         <text x="758" y="192" class="text" text-anchor="end" fill="#0D0D0F" font-size="14" font-weight="700">JavaScript</text>
-        <text x="758" y="212" class="text" text-anchor="end" fill="#0D0D0F" font-size="14">★ 2</text>
+        <text x="758" y="212" class="text" text-anchor="end" fill="#0D0D0F" font-size="14">★ 0</text>
       </g>
     
       <g class="card-anim delay-3">
         <rect x="24" y="248" width="782" height="80" fill="#B9A8F5" rx="20"/>
-        <text x="48" y="282" class="number" fill="#FFFFFF" font-size="19">react-portofolio</text>
-        <text x="48" y="304" class="text" fill="#FFFFFF" font-size="14" opacity="0.85">Personal portfolio website built with React and modern CSS</text>
+        <text x="48" y="282" class="number" fill="#FFFFFF" font-size="19">taskmanagerapi-expressjs</text>
+        <text x="48" y="304" class="text" fill="#FFFFFF" font-size="14" opacity="0.85">No description available</text>
         <text x="758" y="284" class="text" text-anchor="end" fill="#FFFFFF" font-size="14" font-weight="700">JavaScript</text>
-        <text x="758" y="304" class="text" text-anchor="end" fill="#FFFFFF" font-size="14">★ 1</text>
+        <text x="758" y="304" class="text" text-anchor="end" fill="#FFFFFF" font-size="14">★ 0</text>
       </g>
     
       <g class="card-anim delay-4">
         <rect x="24" y="340" width="782" height="80" fill="#FF5A1F" rx="20"/>
-        <text x="48" y="374" class="number" fill="#FFFFFF" font-size="19">app-antrian</text>
-        <text x="48" y="396" class="text" fill="#FFFFFF" font-size="14" opacity="0.85">Queue management application built with Laravel and Blade templates</text>
-        <text x="758" y="376" class="text" text-anchor="end" fill="#FFFFFF" font-size="14" font-weight="700">Blade</text>
-        <text x="758" y="396" class="text" text-anchor="end" fill="#FFFFFF" font-size="14">★ 1</text>
+        <text x="48" y="374" class="number" fill="#FFFFFF" font-size="19">react-portofolio</text>
+        <text x="48" y="396" class="text" fill="#FFFFFF" font-size="14" opacity="0.85">No description available</text>
+        <text x="758" y="376" class="text" text-anchor="end" fill="#FFFFFF" font-size="14" font-weight="700">JavaScript</text>
+        <text x="758" y="396" class="text" text-anchor="end" fill="#FFFFFF" font-size="14">★ 0</text>
       </g>
     
 </svg>

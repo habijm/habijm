@@ -82,41 +82,41 @@
   <g class="card-anim delay-1">
     <rect x="24" y="24" width="383" height="142" fill="#FF6FB5" rx="24"/>
     <text x="48" y="58" class="label" fill="#0D0D0F" font-size="11">CONTRIBUTIONS</text>
-    <text x="48" y="108" class="number" fill="#0D0D0F" font-size="52">142</text>
-    <g transform="translate(48, 120)"><rect class="bar-anim" style="animation-delay: 0.2s" x="170" y="93.57142857142857" width="14" height="6.428571428571428" fill="#0D0D0F" opacity="0.6" rx="3"/><rect class="bar-anim" style="animation-delay: 0.24000000000000002s" x="192" y="89.71428571428572" width="14" height="10.285714285714285" fill="#0D0D0F" opacity="0.6" rx="3"/><rect class="bar-anim" style="animation-delay: 0.28s" x="214" y="84.57142857142857" width="14" height="15.428571428571427" fill="#0D0D0F" opacity="0.6" rx="3"/><rect class="bar-anim" style="animation-delay: 0.32s" x="236" y="80.71428571428572" width="14" height="19.285714285714285" fill="#0D0D0F" opacity="0.6" rx="3"/><rect class="bar-anim" style="animation-delay: 0.36s" x="258" y="87.14285714285714" width="14" height="12.857142857142856" fill="#0D0D0F" opacity="0.6" rx="3"/><rect class="bar-anim" style="animation-delay: 0.4s" x="280" y="89.71428571428572" width="14" height="10.285714285714285" fill="#0D0D0F" opacity="0.6" rx="3"/><rect class="bar-anim" style="animation-delay: 0.44s" x="302" y="82" width="14" height="18" fill="#0D0D0F" opacity="0.6" rx="3"/><rect class="bar-anim" style="animation-delay: 0.48000000000000004s" x="324" y="74.28571428571429" width="14" height="25.71428571428571" fill="#0D0D0F" opacity="0.6" rx="3"/><rect class="bar-anim" style="animation-delay: 0.52s" x="346" y="67.85714285714286" width="14" height="32.142857142857146" fill="#0D0D0F" opacity="0.6" rx="3"/><rect class="bar-anim" style="animation-delay: 0.56s" x="368" y="61.42857142857143" width="14" height="38.57142857142857" fill="#0D0D0F" opacity="0.6" rx="3"/><rect class="bar-anim" style="animation-delay: 0.6000000000000001s" x="390" y="46" width="14" height="54" fill="#0D0D0F" opacity="1" rx="3"/><rect class="bar-anim" style="animation-delay: 0.64s" x="412" y="80.71428571428572" width="14" height="19.285714285714285" fill="#0D0D0F" opacity="0.6" rx="3"/></g>
+    <text x="48" y="108" class="number" fill="#0D0D0F" font-size="52">305</text>
+    <g transform="translate(48, 120)"><rect class="bar-anim" style="animation-delay: 0.2s" x="170" y="96" width="14" height="4" fill="#0D0D0F" opacity="0.6" rx="3"/><rect class="bar-anim" style="animation-delay: 0.24000000000000002s" x="192" y="96" width="14" height="4" fill="#0D0D0F" opacity="0.6" rx="3"/><rect class="bar-anim" style="animation-delay: 0.28s" x="214" y="96" width="14" height="4" fill="#0D0D0F" opacity="0.6" rx="3"/><rect class="bar-anim" style="animation-delay: 0.32s" x="236" y="96" width="14" height="4" fill="#0D0D0F" opacity="0.6" rx="3"/><rect class="bar-anim" style="animation-delay: 0.36s" x="258" y="86.72131147540983" width="14" height="13.278688524590164" fill="#0D0D0F" opacity="0.6" rx="3"/><rect class="bar-anim" style="animation-delay: 0.4s" x="280" y="88.04918032786885" width="14" height="11.950819672131148" fill="#0D0D0F" opacity="0.6" rx="3"/><rect class="bar-anim" style="animation-delay: 0.44s" x="302" y="96" width="14" height="4" fill="#0D0D0F" opacity="0.6" rx="3"/><rect class="bar-anim" style="animation-delay: 0.48000000000000004s" x="324" y="96" width="14" height="4" fill="#0D0D0F" opacity="0.6" rx="3"/><rect class="bar-anim" style="animation-delay: 0.52s" x="346" y="96" width="14" height="4" fill="#0D0D0F" opacity="0.6" rx="3"/><rect class="bar-anim" style="animation-delay: 0.56s" x="368" y="88.49180327868852" width="14" height="11.508196721311474" fill="#0D0D0F" opacity="0.6" rx="3"/><rect class="bar-anim" style="animation-delay: 0.6000000000000001s" x="390" y="61.9344262295082" width="14" height="38.0655737704918" fill="#0D0D0F" opacity="0.6" rx="3"/><rect class="bar-anim" style="animation-delay: 0.64s" x="412" y="46" width="14" height="54" fill="#0D0D0F" opacity="1" rx="3"/></g>
   </g>
   
   <g class="card-anim delay-2">
     <rect x="423" y="24" width="383" height="142" fill="#B9A8F5" rx="24"/>
     <text x="447" y="58" class="label" fill="#0D0D0F" font-size="11">LONGEST STREAK</text>
-    <text x="447" y="118" class="number" fill="#0D0D0F" font-size="52">14</text>
+    <text x="447" y="118" class="number" fill="#0D0D0F" font-size="52">12</text>
     <text x="447" y="142" class="text" fill="#0D0D0F" font-size="15">consecutive days</text>
   </g>
   
   <g class="card-anim delay-3">
     <rect x="24" y="182" width="183" height="134" fill="#C6F135" rx="24"/>
     <text x="48" y="214" class="label" fill="#0D0D0F" font-size="11">CURRENT</text>
-    <text x="48" y="264" class="number" fill="#0D0D0F" font-size="40">3</text>
+    <text x="48" y="264" class="number" fill="#0D0D0F" font-size="40">1</text>
     <text x="48" y="290" class="text" fill="#0D0D0F" font-size="14">active days</text>
   </g>
   
   <g class="card-anim delay-3">
     <rect x="223" y="182" width="184" height="134" fill="#FF5A1F" rx="24"/>
     <text x="247" y="214" class="label" fill="#FFFFFF" font-size="11">BEST MONTH</text>
-    <text x="247" y="258" class="number" fill="#FFFFFF" font-size="32">Nov</text>
-    <text x="247" y="286" class="text" fill="#FFFFFF" font-size="13">42 commits</text>
+    <text x="247" y="258" class="number" fill="#FFFFFF" font-size="32">Dec</text>
+    <text x="247" y="286" class="text" fill="#FFFFFF" font-size="13">122 commits</text>
   </g>
   
   <g class="card-anim delay-4">
     <rect x="423" y="182" width="183" height="134" fill="#2E2BFF" rx="24"/>
     <text x="447" y="214" class="label" fill="#FFFFFF" font-size="11">BEST DAY</text>
-    <text x="447" y="258" class="number" fill="#FFFFFF" font-size="24">Wednesday</text>
-    <text x="447" y="286" class="text" fill="#FFFFFF" font-size="13">28 commits</text>
+    <text x="447" y="258" class="number" fill="#FFFFFF" font-size="24">Monday</text>
+    <text x="447" y="286" class="text" fill="#FFFFFF" font-size="13">67 commits</text>
   </g>
   
   <g class="card-anim delay-4">
     <rect x="622" y="182" width="184" height="134" fill="#FF6FB5" rx="24"/>
     <text x="646" y="214" class="label" fill="#0D0D0F" font-size="11">PUBLIC REPOS</text>
-    <text x="646" y="272" class="number" fill="#0D0D0F" font-size="48">31</text>
+    <text x="646" y="272" class="number" fill="#0D0D0F" font-size="48">30</text>
   </g>
 </svg>
