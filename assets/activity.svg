@@ -1,6 +1,6 @@
 <svg width="830" height="320" xmlns="http://www.w3.org/2000/svg">
   <title>GitHub Activity (2026)</title>
-  <desc>Activity mix: 118 commits, 10 pull requests, 6 issues, 4 reviews, 4 new repos. Best weekday: Wednesday.</desc>
+  <desc>Activity mix: 32 commits, 2 pull requests, 1 issues, 0 reviews, 4 new repos. Best weekday: Monday.</desc>
   
   <style>
     
@@ -120,30 +120,34 @@
     
       <circle cx="50" cy="110" r="5" fill="#C6F135"/>
       <text x="64" y="114" class="text" fill="#FFFFFF" font-size="14">Commits</text>
-      <text x="387" y="114" class="text" text-anchor="end" fill="#FFFFFF" font-size="14" font-weight="700">118</text>
+      <text x="387" y="114" class="text" text-anchor="end" fill="#FFFFFF" font-size="14" font-weight="700">32</text>
     
       <circle cx="50" cy="134" r="5" fill="#FF6FB5"/>
       <text x="64" y="138" class="text" fill="#FFFFFF" font-size="14">Pull requests</text>
-      <text x="387" y="138" class="text" text-anchor="end" fill="#FFFFFF" font-size="14" font-weight="700">10</text>
+      <text x="387" y="138" class="text" text-anchor="end" fill="#FFFFFF" font-size="14" font-weight="700">2</text>
     
       <circle cx="50" cy="158" r="5" fill="#B9A8F5"/>
       <text x="64" y="162" class="text" fill="#FFFFFF" font-size="14">Issues</text>
-      <text x="387" y="162" class="text" text-anchor="end" fill="#FFFFFF" font-size="14" font-weight="700">6</text>
+      <text x="387" y="162" class="text" text-anchor="end" fill="#FFFFFF" font-size="14" font-weight="700">1</text>
     
       <circle cx="50" cy="182" r="5" fill="#FF5A1F"/>
       <text x="64" y="186" class="text" fill="#FFFFFF" font-size="14">Reviews</text>
-      <text x="387" y="186" class="text" text-anchor="end" fill="#FFFFFF" font-size="14" font-weight="700">4</text>
+      <text x="387" y="186" class="text" text-anchor="end" fill="#FFFFFF" font-size="14" font-weight="700">0</text>
     
       <circle cx="50" cy="206" r="5" fill="#2E2BFF"/>
       <text x="64" y="210" class="text" fill="#FFFFFF" font-size="14">New repos</text>
       <text x="387" y="210" class="text" text-anchor="end" fill="#FFFFFF" font-size="14" font-weight="700">4</text>
+    
+      <circle cx="50" cy="230" r="5" fill="#9A9AA3"/>
+      <text x="64" y="234" class="text" fill="#FFFFFF" font-size="14">Other</text>
+      <text x="387" y="234" class="text" text-anchor="end" fill="#FFFFFF" font-size="14" font-weight="700">267</text>
     
   </g>
   <g class="card-anim delay-2">
     <rect x="423" y="24" width="383" height="240" rx="20" fill="#151519" stroke="#25252D"/>
     <text x="443" y="52" class="label" fill="#9A9AA3" font-size="12">WEEKDAY RHYTHM</text>
     
-      <text x="443" y="80" class="text" fill="#9A9AA3" font-size="12" font-weight="500">Mon</text>
+      <text x="443" y="80" class="text" fill="#C6F135" font-size="12" font-weight="700">Mon</text>
       <rect x="488" y="70" width="238" height="10" rx="4" fill="#1A1A1F"/>
       <rect class="bar-x-anim" style="animation-delay: 0.18s" x="488" y="70" width="170" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
       <text x="786" y="80" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">20</text>
@@ -153,7 +157,7 @@
       <rect class="bar-x-anim" style="animation-delay: 0.22999999999999998s" x="488" y="95" width="153" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
       <text x="786" y="105" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">18</text>
     
-      <text x="443" y="130" class="text" fill="#C6F135" font-size="12" font-weight="700">Wed</text>
+      <text x="443" y="130" class="text" fill="#9A9AA3" font-size="12" font-weight="500">Wed</text>
       <rect x="488" y="120" width="238" height="10" rx="4" fill="#1A1A1F"/>
       <rect class="bar-x-anim" style="animation-delay: 0.28s" x="488" y="120" width="238" height="10" rx="4" fill="#C6F135" opacity="1"/>
       <text x="786" y="130" class="text" text-anchor="end" fill="#C6F135" font-size="12" font-weight="700">28</text>
@@ -179,5 +183,5 @@
       <text x="786" y="230" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">14</text>
     
   </g>
-  <text x="415" y="296" class="text" text-anchor="middle" fill="#FFFFFF" font-size="14">30% of your 2026 contributions landed in November</text>
+  <text x="415" y="296" class="text" text-anchor="middle" fill="#FFFFFF" font-size="14">40% of your 2026 contributions landed in December</text>
 </svg>
