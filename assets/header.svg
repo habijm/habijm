@@ -1,0 +1,35 @@
+<svg width="830" height="200" xmlns="http://www.w3.org/2000/svg">
+  <title>GitHub Wrapped Header</title>
+  <desc>GitHub Wrapped 2026 for Habi Jiyan Mustaqim</desc>
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;family=Space+Mono&amp;display=swap');
+    .title { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 700; }
+    .label { font-family: 'Space Mono', 'Courier New', monospace; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
+    .number { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 700; }
+    .text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  </style>
+
+  
+  <rect width="830" height="200" fill="#0D0D0F" rx="12"/>
+  
+  <!-- Label -->
+  <text x="40" y="40" class="label" fill="#9A9AA3" font-size="11">
+    GITHUB WRAPPED · @HABIJM
+  </text>
+  
+  <!-- Title -->
+  <text x="40" y="90" class="title" fill="#FFFFFF" font-size="48">
+    Habi Jiyan Mustaqim's 2026 Wrapped
+  </text>
+  
+  <!-- Subtitle -->
+  <text x="40" y="120" class="text" fill="#9A9AA3" font-size="18">
+    Frontend Developer &amp; Data Analytics
+  </text>
+  
+  <!-- Decorative shapes -->
+  <circle cx="720" cy="80" r="30" fill="#C6F135"/>
+  <rect x="665" y="130" width="40" height="40" rx="8" fill="#FF6FB5"/>
+  <path d="M 760 130 A 30 30 0 0 1 790 160 L 760 160 Z" fill="#B9A8F5"/>
+</svg>

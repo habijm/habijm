@@ -1,0 +1,17 @@
+{
+  "name": "github-profile-wrapped",
+  "version": "1.0.0",
+  "description": "Auto-generated GitHub Wrapped profile README",
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate.mjs"
+  },
+  "keywords": [
+    "github",
+    "profile",
+    "readme",
+    "wrapped"
+  ],
+  "author": "Habi Jiyan Mustaqim",
+  "license": "MIT"
+}

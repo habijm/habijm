@@ -1,0 +1,53 @@
+<svg width="830" height="180" xmlns="http://www.w3.org/2000/svg">
+  <title>Top Languages</title>
+  <desc>Most used programming languages</desc>
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;family=Space+Mono&amp;display=swap');
+    .title { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 700; }
+    .label { font-family: 'Space Mono', 'Courier New', monospace; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
+    .number { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 700; }
+    .text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  </style>
+
+  
+  <rect width="830" height="180" fill="#0D0D0F" rx="12"/>
+  
+  <text x="40" y="40" class="label" fill="#9A9AA3" font-size="11">TOP LANGUAGES</text>
+  
+  <g transform="translate(30, 60)">
+    <rect x="0" y="0" width="474.32" height="40" fill="#FF6FB5"/><rect x="474.32" y="0" width="243.32" height="40" fill="#B9A8F5"/><rect x="717.64" y="0" width="25.41" height="40" fill="#FF5A1F"/><rect x="743.05" y="0" width="23.87" height="40" fill="#2E2BFF"/><rect x="766.92" y="0" width="3.08" height="40" fill="#C6F135"/><rect x="770" y="0" width="0.77" height="40" fill="#9A9AA3"/>
+  </g>
+  
+  
+      <circle cx="40" cy="105" r="6" fill="#FF6FB5"/>
+      <text x="55" y="110" class="text" fill="#FFFFFF" font-size="14">
+        Blade <tspan fill="#9A9AA3">61.6%</tspan>
+      </text>
+    
+      <circle cx="290" cy="105" r="6" fill="#B9A8F5"/>
+      <text x="305" y="110" class="text" fill="#FFFFFF" font-size="14">
+        PHP <tspan fill="#9A9AA3">31.6%</tspan>
+      </text>
+    
+      <circle cx="540" cy="105" r="6" fill="#FF5A1F"/>
+      <text x="555" y="110" class="text" fill="#FFFFFF" font-size="14">
+        Kotlin <tspan fill="#9A9AA3">3.3%</tspan>
+      </text>
+    
+      <circle cx="40" cy="135" r="6" fill="#2E2BFF"/>
+      <text x="55" y="140" class="text" fill="#FFFFFF" font-size="14">
+        CSS <tspan fill="#9A9AA3">3.1%</tspan>
+      </text>
+    
+      <circle cx="290" cy="135" r="6" fill="#C6F135"/>
+      <text x="305" y="140" class="text" fill="#FFFFFF" font-size="14">
+        JavaScript <tspan fill="#9A9AA3">0.4%</tspan>
+      </text>
+    
+      <circle cx="540" cy="135" r="6" fill="#9A9AA3"/>
+      <text x="555" y="140" class="text" fill="#FFFFFF" font-size="14">
+        Other <tspan fill="#9A9AA3">0.1%</tspan>
+      </text>
+    
+</svg>
