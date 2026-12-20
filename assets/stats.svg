@@ -1,6 +1,10 @@
 <svg width="830" height="480" xmlns="http://www.w3.org/2000/svg">
   <title>GitHub Stats (2026)</title>
+<<<<<<< Updated upstream
   <desc>310 total contributions, 12 day longest streak, 1 day current streak, 68 of 354 active days, 4.6 average per active day, best month Dec (127), best day Monday (67), 30 public repositories.</desc>
+=======
+  <desc>142 total contributions, 14 day longest streak, 3 day current streak, 0 of 354 active days, 0 average per active day, best month Nov (42), best day Wednesday (28), 31 public repositories.</desc>
+>>>>>>> Stashed changes
   
   <style>
     
@@ -66,6 +70,30 @@
       50% { opacity: 0.65; }
     }
 
+    @keyframes flameOuter {
+      0%, 100% { transform: scaleY(1) scaleX(1) skewX(0deg); }
+      25% { transform: scaleY(1.06) scaleX(0.96) skewX(-2deg); }
+      50% { transform: scaleY(0.95) scaleX(1.03) skewX(1.5deg); }
+      75% { transform: scaleY(1.04) scaleX(0.97) skewX(-1deg); }
+    }
+
+    @keyframes flameInner {
+      0%, 100% { transform: scaleY(1) scaleX(1) skewX(0deg); }
+      30% { transform: scaleY(0.92) scaleX(1.05) skewX(2.5deg); }
+      60% { transform: scaleY(1.08) scaleX(0.94) skewX(-2deg); }
+    }
+
+    @keyframes flameCore {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.1, 0.92); opacity: 1; }
+    }
+
+    @keyframes emberRise {
+      0% { transform: translateY(0px) translateX(0px) scale(1); opacity: 0; }
+      20% { opacity: 0.9; }
+      100% { transform: translateY(-28px) translateX(4px) scale(0.3); opacity: 0; }
+    }
+
     .card-anim {
       animation: fadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
@@ -108,9 +136,46 @@
     .pulse-dot { animation: pulseDot 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
     .shimmer-bar { animation: shimmer 6s ease-in-out infinite; }
 
+    .flame-outer {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: flameOuter 1.8s ease-in-out infinite;
+    }
+
+    .flame-inner {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: flameInner 1.4s ease-in-out infinite;
+    }
+
+    .flame-core {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: flameCore 1.1s ease-in-out infinite;
+    }
+
+    .flame-ember-1 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: emberRise 2.2s ease-out infinite;
+    }
+
+    .flame-ember-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: emberRise 2.6s ease-out infinite 0.9s;
+    }
+
+    .flame-ember-3 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: emberRise 2.0s ease-out infinite 1.5s;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .card-anim, .num-anim, .bar-anim, .bar-x-anim, .arc-anim, .heat-cell,
-      .float-1, .float-2, .pulse-dot, .shimmer-bar {
+      .float-1, .float-2, .pulse-dot, .shimmer-bar,
+      .flame-outer, .flame-inner, .flame-core, .flame-ember-1, .flame-ember-2, .flame-ember-3 {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
@@ -125,57 +190,84 @@
   <g class="card-anim delay-1">
     <rect x="24" y="24" width="383" height="142" fill="#FF6FB5" rx="24"/>
     <text x="48" y="54" class="label" fill="#0D0D0F" font-size="12">CONTRIBUTIONS</text>
+<<<<<<< Updated upstream
     <text x="48" y="116" class="number num-anim delay-2" fill="#0D0D0F" font-size="48">310</text>
     <rect class="bar-anim" style="animation-delay: 0.2s" x="172" y="128" width="11" height="4" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="177.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">J</text><rect class="bar-anim" style="animation-delay: 0.24000000000000002s" x="190" y="128" width="11" height="4" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="195.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">F</text><rect class="bar-anim" style="animation-delay: 0.28s" x="208" y="128" width="11" height="4" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="213.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">M</text><rect class="bar-anim" style="animation-delay: 0.32s" x="226" y="128" width="11" height="4" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="231.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">A</text><rect class="bar-anim" style="animation-delay: 0.36s" x="244" y="117" width="11" height="15" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="249.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">M</text><rect class="bar-anim" style="animation-delay: 0.4s" x="262" y="119" width="11" height="13" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="267.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">J</text><rect class="bar-anim" style="animation-delay: 0.44s" x="280" y="128" width="11" height="4" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="285.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">J</text><rect class="bar-anim" style="animation-delay: 0.48000000000000004s" x="298" y="128" width="11" height="4" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="303.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">A</text><rect class="bar-anim" style="animation-delay: 0.52s" x="316" y="128" width="11" height="4" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="321.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">S</text><rect class="bar-anim" style="animation-delay: 0.56s" x="334" y="119" width="11" height="13" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="339.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">O</text><rect class="bar-anim" style="animation-delay: 0.6000000000000001s" x="352" y="90" width="11" height="42" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="357.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">N</text><rect class="bar-anim" style="animation-delay: 0.64s" x="370" y="70" width="11" height="62" fill="#0D0D0F" opacity="1" rx="3"/><text x="375.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="1">D</text>
+=======
+    <text x="48" y="116" class="number num-anim delay-2" fill="#0D0D0F" font-size="48">142</text>
+    <rect class="bar-anim" style="animation-delay: 0.2s" x="172" y="125" width="11" height="7" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="177.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">J</text><rect class="bar-anim" style="animation-delay: 0.24000000000000002s" x="190" y="120" width="11" height="12" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="195.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">F</text><rect class="bar-anim" style="animation-delay: 0.28s" x="208" y="114" width="11" height="18" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="213.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">M</text><rect class="bar-anim" style="animation-delay: 0.32s" x="226" y="110" width="11" height="22" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="231.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">A</text><rect class="bar-anim" style="animation-delay: 0.36s" x="244" y="117" width="11" height="15" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="249.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">M</text><rect class="bar-anim" style="animation-delay: 0.4s" x="262" y="120" width="11" height="12" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="267.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">J</text><rect class="bar-anim" style="animation-delay: 0.44s" x="280" y="111" width="11" height="21" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="285.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">J</text><rect class="bar-anim" style="animation-delay: 0.48000000000000004s" x="298" y="102" width="11" height="30" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="303.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">A</text><rect class="bar-anim" style="animation-delay: 0.52s" x="316" y="95" width="11" height="37" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="321.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">S</text><rect class="bar-anim" style="animation-delay: 0.56s" x="334" y="88" width="11" height="44" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="339.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">O</text><rect class="bar-anim" style="animation-delay: 0.6000000000000001s" x="352" y="70" width="11" height="62" fill="#0D0D0F" opacity="1" rx="3"/><text x="357.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="1">N</text><rect class="bar-anim" style="animation-delay: 0.64s" x="370" y="110" width="11" height="22" fill="#0D0D0F" opacity="0.35" rx="3"/><text x="375.5" y="152" class="label" text-anchor="middle" fill="#0D0D0F" font-size="12" opacity="0.75">D</text>
+>>>>>>> Stashed changes
   </g>
   
   <g class="card-anim delay-2">
     <rect x="423" y="24" width="383" height="142" fill="#B9A8F5" rx="24"/>
     <text x="447" y="48" class="label" fill="#0D0D0F" font-size="12">LONGEST STREAK</text>
-    <text x="447" y="100" class="number num-anim delay-3" fill="#0D0D0F" font-size="42">12</text>
+    <text x="447" y="100" class="number num-anim delay-3" fill="#0D0D0F" font-size="42">14</text>
     <text x="447" y="128" class="text" fill="#0D0D0F" font-size="14">consecutive days</text>
-    <text x="447" y="150" class="text" fill="#0D0D0F" font-size="14" opacity="0.8">16 Nov - 27 Nov</text>
+    <text x="447" y="150" class="text" fill="#0D0D0F" font-size="14" opacity="0.8">Active streak</text>
+    <g transform="translate(744, 134)" opacity="1">
+      <ellipse cx="0" cy="4" rx="22" ry="5" fill="#0D0D0F" opacity="0.16"/>
+      <path class="flame-outer" d="M 0 -76 C 8 -58, 28 -44, 28 -22 C 28 -5, 16 0, 0 0 C -16 0, -28 -5, -28 -22 C -28 -38, -18 -50, -14 -58 C -12 -46, -6 -44, -4 -52 C -2 -62, -4 -70, 0 -76 Z" fill="#FF5A1F"/>
+      <path class="flame-inner" d="M 0 -52 C 7 -38, 18 -28, 18 -15 C 18 -4, 10 0, 0 0 C -10 0, -18 -4, -18 -15 C -18 -27, -9 -37, 0 -52 Z" fill="#FFB800"/>
+      <path class="flame-core" d="M 0 -28 C 4 -20, 9 -14, 9 -7 C 9 -2, 5 0, 0 0 C -5 0, -9 -2, -9 -7 C -9 -14, -4 -20, 0 -28 Z" fill="#FFF3B0"/>
+      <circle class="flame-ember-1" cx="-10" cy="-56" r="2.2" fill="#FFB800"/>
+      <circle class="flame-ember-2" cx="12" cy="-50" r="1.8" fill="#FF5A1F"/>
+      <circle class="flame-ember-3" cx="2" cy="-68" r="1.6" fill="#FFF3B0"/>
+    </g>
   </g>
   
   <g class="card-anim delay-3">
     <rect x="24" y="182" width="183" height="134" fill="#C6F135" rx="24"/>
     <text x="48" y="214" class="label" fill="#0D0D0F" font-size="12">CURRENT</text>
     <circle class="pulse-dot" cx="182" cy="210" r="4" fill="#0D0D0F"/>
-    <text x="48" y="264" class="number num-anim delay-4" fill="#0D0D0F" font-size="44">1</text>
-    <text x="48" y="292" class="text" fill="#0D0D0F" font-size="14">1 active day</text>
+    <text x="48" y="264" class="number num-anim delay-4" fill="#0D0D0F" font-size="44">3</text>
+    <text x="48" y="292" class="text" fill="#0D0D0F" font-size="14">3 active days</text>
   </g>
   
   <g class="card-anim delay-3">
     <rect x="223" y="182" width="184" height="134" fill="#FF5A1F" rx="24"/>
     <text x="247" y="214" class="label" fill="#0D0D0F" font-size="12">BEST MONTH</text>
+<<<<<<< Updated upstream
     <text x="247" y="260" class="number num-anim delay-4" fill="#FFFFFF" font-size="32">Dec</text>
     <text x="247" y="292" class="text" fill="#0D0D0F" font-size="14">127 contributions</text>
+=======
+    <text x="247" y="260" class="number num-anim delay-4" fill="#FFFFFF" font-size="32">Nov</text>
+    <text x="247" y="292" class="text" fill="#0D0D0F" font-size="14">42 contributions</text>
+>>>>>>> Stashed changes
   </g>
   
   <g class="card-anim delay-4">
     <rect x="423" y="182" width="183" height="134" fill="#2E2BFF" rx="24"/>
     <text x="447" y="214" class="label" fill="#FFFFFF" font-size="12">BEST DAY</text>
-    <text x="447" y="260" class="number num-anim delay-5" fill="#FFFFFF" font-size="24">Monday</text>
-    <text x="447" y="292" class="text" fill="#FFFFFF" font-size="14">67 contributions</text>
+    <text x="447" y="260" class="number num-anim delay-5" fill="#FFFFFF" font-size="23">Wednesday</text>
+    <text x="447" y="292" class="text" fill="#FFFFFF" font-size="14">28 contributions</text>
   </g>
   
   <g class="card-anim delay-4">
     <rect x="622" y="182" width="184" height="134" fill="#FF6FB5" rx="24"/>
     <text x="646" y="214" class="label" fill="#0D0D0F" font-size="12">PUBLIC REPOS</text>
-    <text x="646" y="272" class="number num-anim delay-5" fill="#0D0D0F" font-size="48">30</text>
+    <text x="646" y="272" class="number num-anim delay-5" fill="#0D0D0F" font-size="48">31</text>
   </g>
 
   <g class="card-anim delay-5">
     <rect x="24" y="332" width="383" height="124" fill="#2E2BFF" rx="24"/>
     <text x="48" y="362" class="label" fill="#FFFFFF" font-size="12">ACTIVE DAYS</text>
+<<<<<<< Updated upstream
     <text x="48" y="422" class="number num-anim delay-6" fill="#FFFFFF" font-size="44">68</text>
+=======
+    <text x="48" y="422" class="number num-anim delay-6" fill="#FFFFFF" font-size="44">0</text>
+>>>>>>> Stashed changes
     <text x="190" y="418" class="text" fill="#FFFFFF" font-size="15" opacity="0.88">of 354 days</text>
   </g>
 
   <g class="card-anim delay-6">
     <rect x="423" y="332" width="383" height="124" fill="#C6F135" rx="24"/>
     <text x="447" y="362" class="label" fill="#0D0D0F" font-size="12">AVG / ACTIVE DAY</text>
+<<<<<<< Updated upstream
     <text x="447" y="422" class="number num-anim delay-6" fill="#0D0D0F" font-size="44">4.6</text>
+=======
+    <text x="447" y="422" class="number num-anim delay-6" fill="#0D0D0F" font-size="44">0</text>
+>>>>>>> Stashed changes
     <text x="589" y="418" class="text" fill="#0D0D0F" font-size="15" opacity="0.85">contributions / day</text>
   </g>
 </svg>

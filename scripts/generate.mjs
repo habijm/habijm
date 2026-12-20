@@ -88,6 +88,30 @@ function styles(weights = [500, 700, 800]) {
       50% { opacity: 0.65; }
     }
 
+    @keyframes flameOuter {
+      0%, 100% { transform: scaleY(1) scaleX(1) skewX(0deg); }
+      25% { transform: scaleY(1.06) scaleX(0.96) skewX(-2deg); }
+      50% { transform: scaleY(0.95) scaleX(1.03) skewX(1.5deg); }
+      75% { transform: scaleY(1.04) scaleX(0.97) skewX(-1deg); }
+    }
+
+    @keyframes flameInner {
+      0%, 100% { transform: scaleY(1) scaleX(1) skewX(0deg); }
+      30% { transform: scaleY(0.92) scaleX(1.05) skewX(2.5deg); }
+      60% { transform: scaleY(1.08) scaleX(0.94) skewX(-2deg); }
+    }
+
+    @keyframes flameCore {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.1, 0.92); opacity: 1; }
+    }
+
+    @keyframes emberRise {
+      0% { transform: translateY(0px) translateX(0px) scale(1); opacity: 0; }
+      20% { opacity: 0.9; }
+      100% { transform: translateY(-28px) translateX(4px) scale(0.3); opacity: 0; }
+    }
+
     .card-anim {
       animation: fadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
@@ -130,9 +154,46 @@ function styles(weights = [500, 700, 800]) {
     .pulse-dot { animation: pulseDot 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
     .shimmer-bar { animation: shimmer 6s ease-in-out infinite; }
 
+    .flame-outer {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: flameOuter 1.8s ease-in-out infinite;
+    }
+
+    .flame-inner {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: flameInner 1.4s ease-in-out infinite;
+    }
+
+    .flame-core {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: flameCore 1.1s ease-in-out infinite;
+    }
+
+    .flame-ember-1 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: emberRise 2.2s ease-out infinite;
+    }
+
+    .flame-ember-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: emberRise 2.6s ease-out infinite 0.9s;
+    }
+
+    .flame-ember-3 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: emberRise 2.0s ease-out infinite 1.5s;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .card-anim, .num-anim, .bar-anim, .bar-x-anim, .arc-anim, .heat-cell,
-      .float-1, .float-2, .pulse-dot, .shimmer-bar {
+      .float-1, .float-2, .pulse-dot, .shimmer-bar,
+      .flame-outer, .flame-inner, .flame-core, .flame-ember-1, .flame-ember-2, .flame-ember-3 {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
@@ -580,7 +641,7 @@ function generateStats(contrib, repos) {
   const totalStr = String(contrib.total);
   const totalSize = fitFontSize(totalStr, 112, 48, 40, 800);
   const longestStr = String(contrib.longestStreak);
-  const longestSize = fitFontSize(longestStr, 335, 42, 40, 800);
+  const longestSize = fitFontSize(longestStr, 240, 42, 40, 800);
   const currentStr = String(contrib.currentStreak);
   const currentSize = fitFontSize(currentStr, 135, 44, 40, 800);
   const reposStr = String(repos);
@@ -619,6 +680,15 @@ function generateStats(contrib, repos) {
     <text x="447" y="100" class="number num-anim delay-3" fill="${COLORS.bg}" font-size="${longestSize}">${escapeXml(longestStr)}</text>
     <text x="447" y="128" class="text" fill="${COLORS.bg}" font-size="14">consecutive days</text>
     <text x="447" y="150" class="text" fill="${COLORS.bg}" font-size="14" opacity="0.8">${escapeXml(streakRangeText)}</text>
+    <g transform="translate(744, 134)" opacity="${contrib.longestStreak > 0 ? '1' : '0.35'}">
+      <ellipse cx="0" cy="4" rx="22" ry="5" fill="${COLORS.bg}" opacity="0.16"/>
+      <path class="flame-outer" d="M 0 -76 C 8 -58, 28 -44, 28 -22 C 28 -5, 16 0, 0 0 C -16 0, -28 -5, -28 -22 C -28 -38, -18 -50, -14 -58 C -12 -46, -6 -44, -4 -52 C -2 -62, -4 -70, 0 -76 Z" fill="${COLORS.orange}"/>
+      <path class="flame-inner" d="M 0 -52 C 7 -38, 18 -28, 18 -15 C 18 -4, 10 0, 0 0 C -10 0, -18 -4, -18 -15 C -18 -27, -9 -37, 0 -52 Z" fill="#FFB800"/>
+      <path class="flame-core" d="M 0 -28 C 4 -20, 9 -14, 9 -7 C 9 -2, 5 0, 0 0 C -5 0, -9 -2, -9 -7 C -9 -14, -4 -20, 0 -28 Z" fill="#FFF3B0"/>
+      <circle class="flame-ember-1" cx="-10" cy="-56" r="2.2" fill="#FFB800"/>
+      <circle class="flame-ember-2" cx="12" cy="-50" r="1.8" fill="${COLORS.orange}"/>
+      <circle class="flame-ember-3" cx="2" cy="-68" r="1.6" fill="#FFF3B0"/>
+    </g>
   </g>
   
   <g class="card-anim delay-3">
