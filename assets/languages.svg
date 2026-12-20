@@ -1,6 +1,6 @@
 <svg width="830" height="284" xmlns="http://www.w3.org/2000/svg">
   <title>Top Languages (6)</title>
-  <desc>Programming language breakdown: PHP 25.0%, CSS 21.5%, JavaScript 19.2%, HTML 16.9%, Blade 10.1%, Other 7.3%</desc>
+  <desc>Programming language breakdown: PHP 25.0%, CSS 21.5%, JavaScript 19.3%, HTML 16.8%, Blade 10.1%, Other 7.3%</desc>
   
   <style>
     
@@ -123,7 +123,7 @@
   <text x="24" y="42" class="label" fill="#9A9AA3" font-size="12">TOP LANGUAGES</text>
   <g class="card-anim">
     <circle cx="136" cy="152" r="64" fill="none" stroke="#1A1A1F" stroke-width="24"/>
-    <g transform="rotate(-90 136 152)"><circle class="arc-anim" style="--arc-len: 0.25; animation-delay: 0.1s" cx="136" cy="152" r="64" fill="none" stroke="#B9A8F5" stroke-width="24" pathLength="1" stroke-dasharray="0.25 1" stroke-dashoffset="0"/></g><g transform="rotate(0 136 152)"><circle class="arc-anim" style="--arc-len: 0.215; animation-delay: 0.18s" cx="136" cy="152" r="64" fill="none" stroke="#2E2BFF" stroke-width="24" pathLength="1" stroke-dasharray="0.215 1" stroke-dashoffset="0"/></g><g transform="rotate(77.39999999999998 136 152)"><circle class="arc-anim" style="--arc-len: 0.192; animation-delay: 0.26s" cx="136" cy="152" r="64" fill="none" stroke="#C6F135" stroke-width="24" pathLength="1" stroke-dasharray="0.192 1" stroke-dashoffset="0"/></g><g transform="rotate(146.52 136 152)"><circle class="arc-anim" style="--arc-len: 0.16899999999999998; animation-delay: 0.33999999999999997s" cx="136" cy="152" r="64" fill="none" stroke="#FF6FB5" stroke-width="24" pathLength="1" stroke-dasharray="0.16899999999999998 1" stroke-dashoffset="0"/></g><g transform="rotate(207.36 136 152)"><circle class="arc-anim" style="--arc-len: 0.10099999999999999; animation-delay: 0.42000000000000004s" cx="136" cy="152" r="64" fill="none" stroke="#FF6FB5" stroke-width="24" pathLength="1" stroke-dasharray="0.10099999999999999 1" stroke-dashoffset="0"/></g><g transform="rotate(243.72000000000003 136 152)"><circle class="arc-anim" style="--arc-len: 0.073; animation-delay: 0.5s" cx="136" cy="152" r="64" fill="none" stroke="#9A9AA3" stroke-width="24" pathLength="1" stroke-dasharray="0.073 1" stroke-dashoffset="0"/></g>
+    <g transform="rotate(-90 136 152)"><circle class="arc-anim" style="--arc-len: 0.25; animation-delay: 0.1s" cx="136" cy="152" r="64" fill="none" stroke="#B9A8F5" stroke-width="24" pathLength="1" stroke-dasharray="0.25 1" stroke-dashoffset="0"/></g><g transform="rotate(0 136 152)"><circle class="arc-anim" style="--arc-len: 0.215; animation-delay: 0.18s" cx="136" cy="152" r="64" fill="none" stroke="#2E2BFF" stroke-width="24" pathLength="1" stroke-dasharray="0.215 1" stroke-dashoffset="0"/></g><g transform="rotate(77.39999999999998 136 152)"><circle class="arc-anim" style="--arc-len: 0.193; animation-delay: 0.26s" cx="136" cy="152" r="64" fill="none" stroke="#C6F135" stroke-width="24" pathLength="1" stroke-dasharray="0.193 1" stroke-dashoffset="0"/></g><g transform="rotate(146.87999999999997 136 152)"><circle class="arc-anim" style="--arc-len: 0.168; animation-delay: 0.33999999999999997s" cx="136" cy="152" r="64" fill="none" stroke="#FF6FB5" stroke-width="24" pathLength="1" stroke-dasharray="0.168 1" stroke-dashoffset="0"/></g><g transform="rotate(207.35999999999996 136 152)"><circle class="arc-anim" style="--arc-len: 0.10099999999999999; animation-delay: 0.42000000000000004s" cx="136" cy="152" r="64" fill="none" stroke="#FF6FB5" stroke-width="24" pathLength="1" stroke-dasharray="0.10099999999999999 1" stroke-dashoffset="0"/></g><g transform="rotate(243.71999999999997 136 152)"><circle class="arc-anim" style="--arc-len: 0.073; animation-delay: 0.5s" cx="136" cy="152" r="64" fill="none" stroke="#9A9AA3" stroke-width="24" pathLength="1" stroke-dasharray="0.073 1" stroke-dashoffset="0"/></g>
     <text x="136" y="156" class="number num-anim delay-2" text-anchor="middle" fill="#FFFFFF" font-size="26">6</text>
     <text x="136" y="174" class="text" text-anchor="middle" fill="#9A9AA3" font-size="12">languages</text>
   </g>
@@ -147,17 +147,17 @@
       <g class="card-anim delay-3">
         <circle cx="286" cy="136" r="5" fill="#C6F135"/>
         <text x="300" y="140" class="text" fill="#FFFFFF" font-size="14">JavaScript</text>
-        <text x="806" y="140" class="text" text-anchor="end" fill="#9A9AA3" font-size="14" font-weight="700">19.2%</text>
+        <text x="806" y="140" class="text" text-anchor="end" fill="#9A9AA3" font-size="14" font-weight="700">19.3%</text>
         <rect x="280" y="147" width="526" height="4" rx="2" fill="#1A1A1F"/>
-        <rect class="bar-x-anim" style="animation-delay: 0.26s" x="280" y="147" width="101" height="4" rx="2" fill="#C6F135"/>
+        <rect class="bar-x-anim" style="animation-delay: 0.26s" x="280" y="147" width="102" height="4" rx="2" fill="#C6F135"/>
       </g>
     
       <g class="card-anim delay-4">
         <circle cx="286" cy="168" r="5" fill="#FF6FB5"/>
         <text x="300" y="172" class="text" fill="#FFFFFF" font-size="14">HTML</text>
-        <text x="806" y="172" class="text" text-anchor="end" fill="#9A9AA3" font-size="14" font-weight="700">16.9%</text>
+        <text x="806" y="172" class="text" text-anchor="end" fill="#9A9AA3" font-size="14" font-weight="700">16.8%</text>
         <rect x="280" y="179" width="526" height="4" rx="2" fill="#1A1A1F"/>
-        <rect class="bar-x-anim" style="animation-delay: 0.32s" x="280" y="179" width="89" height="4" rx="2" fill="#FF6FB5"/>
+        <rect class="bar-x-anim" style="animation-delay: 0.32s" x="280" y="179" width="88" height="4" rx="2" fill="#FF6FB5"/>
       </g>
     
       <g class="card-anim delay-5">
