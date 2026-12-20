@@ -186,65 +186,37 @@
       <g class="card-anim delay-1">
         <rect x="24" y="64" width="383" height="172" fill="#C6F135" rx="20"/>
         <text x="48" y="96" class="number" fill="#0D0D0F" font-size="18">dreamcampus-reactjs</text>
-<<<<<<< Updated upstream
         <text x="48" y="120" class="text" fill="#0D0D0F" font-size="14" opacity="0.88">JavaScript project · updated 1w ago</text>
         <rect x="48" y="168" width="82" height="24" rx="12" fill="#0D0D0F"/><text x="89" y="184" class="text" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">JavaScript</text>
         <text x="48" y="216" class="text" fill="#0D0D0F" font-size="12" opacity="0.85">Updated 1w ago</text>
         
-=======
-        <text x="48" y="120" class="text" fill="#0D0D0F" font-size="14" opacity="0.88">Campus management system built with React and</text><text x="48" y="140" class="text" fill="#0D0D0F" font-size="14" opacity="0.88">Tailwind CSS</text>
-        <rect x="48" y="168" width="82" height="24" rx="12" fill="#0D0D0F"/><text x="89" y="184" class="text" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">JavaScript</text>
-        <text x="48" y="216" class="text" fill="#0D0D0F" font-size="12" opacity="0.85">Updated recently</text>
-        <text x="383" y="216" class="text" text-anchor="end" fill="#0D0D0F" font-size="12" font-weight="700">★ 4</text>
->>>>>>> Stashed changes
       </g>
     
       <g class="card-anim delay-2">
         <rect x="423" y="64" width="383" height="172" fill="#FF6FB5" rx="20"/>
         <text x="447" y="96" class="number" fill="#0D0D0F" font-size="18">taskmanagerapi-expressjs</text>
-<<<<<<< Updated upstream
         <text x="447" y="120" class="text" fill="#0D0D0F" font-size="14" opacity="0.88">JavaScript project · updated 6mo ago</text>
         <rect x="447" y="168" width="82" height="24" rx="12" fill="#0D0D0F"/><text x="488" y="184" class="text" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">JavaScript</text>
         <text x="447" y="216" class="text" fill="#0D0D0F" font-size="12" opacity="0.85">Updated 6mo ago</text>
         
-=======
-        <text x="447" y="120" class="text" fill="#0D0D0F" font-size="14" opacity="0.88">RESTful API for task management using Express.js</text><text x="447" y="140" class="text" fill="#0D0D0F" font-size="14" opacity="0.88">and MongoDB</text>
-        <rect x="447" y="168" width="82" height="24" rx="12" fill="#0D0D0F"/><text x="488" y="184" class="text" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">JavaScript</text>
-        <text x="447" y="216" class="text" fill="#0D0D0F" font-size="12" opacity="0.85">Updated recently</text>
-        <text x="782" y="216" class="text" text-anchor="end" fill="#0D0D0F" font-size="12" font-weight="700">★ 2</text>
->>>>>>> Stashed changes
       </g>
     
       <g class="card-anim delay-3">
         <rect x="24" y="252" width="383" height="172" fill="#B9A8F5" rx="20"/>
         <text x="48" y="284" class="number" fill="#0D0D0F" font-size="18">react-portofolio</text>
-<<<<<<< Updated upstream
         <text x="48" y="308" class="text" fill="#0D0D0F" font-size="14" opacity="0.88">JavaScript project · updated 8mo ago</text>
         <rect x="48" y="356" width="82" height="24" rx="12" fill="#0D0D0F"/><text x="89" y="372" class="text" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">JavaScript</text>
         <text x="48" y="404" class="text" fill="#0D0D0F" font-size="12" opacity="0.85">Updated 8mo ago</text>
         
-=======
-        <text x="48" y="308" class="text" fill="#0D0D0F" font-size="14" opacity="0.88">Personal portfolio website built with React and</text><text x="48" y="328" class="text" fill="#0D0D0F" font-size="14" opacity="0.88">modern CSS</text>
-        <rect x="48" y="356" width="82" height="24" rx="12" fill="#0D0D0F"/><text x="89" y="372" class="text" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">JavaScript</text>
-        <text x="48" y="404" class="text" fill="#0D0D0F" font-size="12" opacity="0.85">Updated recently</text>
-        <text x="383" y="404" class="text" text-anchor="end" fill="#0D0D0F" font-size="12" font-weight="700">★ 1</text>
->>>>>>> Stashed changes
       </g>
     
       <g class="card-anim delay-4">
         <rect x="423" y="252" width="383" height="172" fill="#FF5A1F" rx="20"/>
         <text x="447" y="284" class="number" fill="#0D0D0F" font-size="18">app-antrian</text>
-<<<<<<< Updated upstream
         <text x="447" y="308" class="text" fill="#0D0D0F" font-size="14" opacity="0.88">Blade project · updated 8mo ago</text>
         <rect x="447" y="356" width="51" height="24" rx="12" fill="#0D0D0F"/><text x="472.5" y="372" class="text" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Blade</text>
         <text x="447" y="404" class="text" fill="#0D0D0F" font-size="12" opacity="0.85">Updated 8mo ago</text>
         
-=======
-        <text x="447" y="308" class="text" fill="#0D0D0F" font-size="14" opacity="0.88">Queue management application built with Laravel</text><text x="447" y="328" class="text" fill="#0D0D0F" font-size="14" opacity="0.88">and Blade templates</text>
-        <rect x="447" y="356" width="51" height="24" rx="12" fill="#0D0D0F"/><text x="472.5" y="372" class="text" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Blade</text>
-        <text x="447" y="404" class="text" fill="#0D0D0F" font-size="12" opacity="0.85">Updated recently</text>
-        <text x="782" y="404" class="text" text-anchor="end" fill="#0D0D0F" font-size="12" font-weight="700">★ 1</text>
->>>>>>> Stashed changes
       </g>
     
 </svg>
