@@ -201,7 +201,7 @@
     
       <circle cx="50" cy="230" r="5" fill="#9A9AA3"/>
       <text x="64" y="234" class="text" fill="#FFFFFF" font-size="14">Other</text>
-      <text x="387" y="234" class="text" text-anchor="end" fill="#FFFFFF" font-size="14" font-weight="700">267</text>
+      <text x="387" y="234" class="text" text-anchor="end" fill="#FFFFFF" font-size="14" font-weight="700">270</text>
     
   </g>
   <g class="card-anim delay-2">
@@ -240,9 +240,9 @@
     
       <text x="443" y="230" class="text" fill="#9A9AA3" font-size="12" font-weight="500">Sun</text>
       <rect x="488" y="220" width="238" height="10" rx="4" fill="#1A1A1F"/>
-      <rect class="bar-x-anim" style="animation-delay: 0.48000000000000004s" x="488" y="220" width="107" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
-      <text x="786" y="230" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">30</text>
+      <rect class="bar-x-anim" style="animation-delay: 0.48000000000000004s" x="488" y="220" width="117" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
+      <text x="786" y="230" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">33</text>
     
   </g>
-  <text x="415" y="296" class="text" text-anchor="middle" fill="#FFFFFF" font-size="14">41% of your 2026 contributions landed in December</text>
+  <text x="415" y="296" class="text" text-anchor="middle" fill="#FFFFFF" font-size="14">42% of your 2026 contributions landed in December</text>
 </svg>

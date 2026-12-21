@@ -186,9 +186,9 @@
       <g class="card-anim delay-1">
         <rect x="24" y="64" width="383" height="172" fill="#C6F135" rx="20"/>
         <text x="48" y="96" class="number" fill="#0D0D0F" font-size="18">dreamcampus-reactjs</text>
-        <text x="48" y="120" class="text" fill="#0D0D0F" font-size="14" opacity="0.88">JavaScript project · updated 1w ago</text>
+        <text x="48" y="120" class="text" fill="#0D0D0F" font-size="14" opacity="0.88">JavaScript project · updated 2w ago</text>
         <rect x="48" y="168" width="82" height="24" rx="12" fill="#0D0D0F"/><text x="89" y="184" class="text" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">JavaScript</text>
-        <text x="48" y="216" class="text" fill="#0D0D0F" font-size="12" opacity="0.85">Updated 1w ago</text>
+        <text x="48" y="216" class="text" fill="#0D0D0F" font-size="12" opacity="0.85">Updated 2w ago</text>
         
       </g>
     
