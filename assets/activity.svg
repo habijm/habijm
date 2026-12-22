@@ -201,7 +201,7 @@
     
       <circle cx="50" cy="230" r="5" fill="#9A9AA3"/>
       <text x="64" y="234" class="text" fill="#FFFFFF" font-size="14">Other</text>
-      <text x="387" y="234" class="text" text-anchor="end" fill="#FFFFFF" font-size="14" font-weight="700">270</text>
+      <text x="387" y="234" class="text" text-anchor="end" fill="#FFFFFF" font-size="14" font-weight="700">272</text>
     
   </g>
   <g class="card-anim delay-2">
@@ -211,36 +211,36 @@
       <text x="443" y="80" class="text" fill="#C6F135" font-size="12" font-weight="700">Mon</text>
       <rect x="488" y="70" width="238" height="10" rx="4" fill="#1A1A1F"/>
       <rect class="bar-x-anim" style="animation-delay: 0.18s" x="488" y="70" width="238" height="10" rx="4" fill="#C6F135" opacity="1"/>
-      <text x="786" y="80" class="text" text-anchor="end" fill="#C6F135" font-size="12" font-weight="700">67</text>
+      <text x="786" y="80" class="text" text-anchor="end" fill="#C6F135" font-size="12" font-weight="700">69</text>
     
       <text x="443" y="105" class="text" fill="#9A9AA3" font-size="12" font-weight="500">Tue</text>
       <rect x="488" y="95" width="238" height="10" rx="4" fill="#1A1A1F"/>
-      <rect class="bar-x-anim" style="animation-delay: 0.22999999999999998s" x="488" y="95" width="188" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
+      <rect class="bar-x-anim" style="animation-delay: 0.22999999999999998s" x="488" y="95" width="183" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
       <text x="786" y="105" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">53</text>
     
       <text x="443" y="130" class="text" fill="#9A9AA3" font-size="12" font-weight="500">Wed</text>
       <rect x="488" y="120" width="238" height="10" rx="4" fill="#1A1A1F"/>
-      <rect class="bar-x-anim" style="animation-delay: 0.28s" x="488" y="120" width="192" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
+      <rect class="bar-x-anim" style="animation-delay: 0.28s" x="488" y="120" width="186" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
       <text x="786" y="130" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">54</text>
     
       <text x="443" y="155" class="text" fill="#9A9AA3" font-size="12" font-weight="500">Thu</text>
       <rect x="488" y="145" width="238" height="10" rx="4" fill="#1A1A1F"/>
-      <rect class="bar-x-anim" style="animation-delay: 0.33s" x="488" y="145" width="142" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
+      <rect class="bar-x-anim" style="animation-delay: 0.33s" x="488" y="145" width="138" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
       <text x="786" y="155" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">40</text>
     
       <text x="443" y="180" class="text" fill="#9A9AA3" font-size="12" font-weight="500">Fri</text>
       <rect x="488" y="170" width="238" height="10" rx="4" fill="#1A1A1F"/>
-      <rect class="bar-x-anim" style="animation-delay: 0.38s" x="488" y="170" width="85" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
+      <rect class="bar-x-anim" style="animation-delay: 0.38s" x="488" y="170" width="83" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
       <text x="786" y="180" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">24</text>
     
       <text x="443" y="205" class="text" fill="#9A9AA3" font-size="12" font-weight="500">Sat</text>
       <rect x="488" y="195" width="238" height="10" rx="4" fill="#1A1A1F"/>
-      <rect class="bar-x-anim" style="animation-delay: 0.43s" x="488" y="195" width="153" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
+      <rect class="bar-x-anim" style="animation-delay: 0.43s" x="488" y="195" width="148" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
       <text x="786" y="205" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">43</text>
     
       <text x="443" y="230" class="text" fill="#9A9AA3" font-size="12" font-weight="500">Sun</text>
       <rect x="488" y="220" width="238" height="10" rx="4" fill="#1A1A1F"/>
-      <rect class="bar-x-anim" style="animation-delay: 0.48000000000000004s" x="488" y="220" width="117" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
+      <rect class="bar-x-anim" style="animation-delay: 0.48000000000000004s" x="488" y="220" width="114" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
       <text x="786" y="230" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">33</text>
     
   </g>
