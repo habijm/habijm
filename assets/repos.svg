@@ -213,9 +213,9 @@
       <g class="card-anim delay-4">
         <rect x="423" y="252" width="383" height="172" fill="#FF5A1F" rx="20"/>
         <text x="447" y="284" class="number" fill="#0D0D0F" font-size="18">app-antrian</text>
-        <text x="447" y="308" class="text" fill="#0D0D0F" font-size="14" opacity="0.88">Blade project · updated 8mo ago</text>
+        <text x="447" y="308" class="text" fill="#0D0D0F" font-size="14" opacity="0.88">Blade project · updated 9mo ago</text>
         <rect x="447" y="356" width="51" height="24" rx="12" fill="#0D0D0F"/><text x="472.5" y="372" class="text" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Blade</text>
-        <text x="447" y="404" class="text" fill="#0D0D0F" font-size="12" opacity="0.85">Updated 8mo ago</text>
+        <text x="447" y="404" class="text" fill="#0D0D0F" font-size="12" opacity="0.85">Updated 9mo ago</text>
         
       </g>
     

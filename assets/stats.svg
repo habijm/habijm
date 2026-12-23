@@ -1,6 +1,6 @@
 <svg width="830" height="480" xmlns="http://www.w3.org/2000/svg">
   <title>GitHub Stats (2026)</title>
-  <desc>316 total contributions, 12 day longest streak, 3 day current streak, 70 of 356 active days, 4.5 average per active day, best month Dec (133), best day Monday (69), 30 public repositories.</desc>
+  <desc>316 total contributions, 12 day longest streak, 0 day current streak, 70 of 357 active days, 4.5 average per active day, best month Dec (133), best day Monday (69), 30 public repositories.</desc>
   
   <style>
     
@@ -211,8 +211,8 @@
     <rect x="24" y="182" width="183" height="134" fill="#C6F135" rx="24"/>
     <text x="48" y="214" class="label" fill="#0D0D0F" font-size="12">CURRENT</text>
     <circle class="pulse-dot" cx="182" cy="210" r="4" fill="#0D0D0F"/>
-    <text x="48" y="264" class="number num-anim delay-4" fill="#0D0D0F" font-size="44">3</text>
-    <text x="48" y="292" class="text" fill="#0D0D0F" font-size="14">3 active days</text>
+    <text x="48" y="264" class="number num-anim delay-4" fill="#0D0D0F" font-size="44">0</text>
+    <text x="48" y="292" class="text" fill="#0D0D0F" font-size="14">0 active days</text>
   </g>
   
   <g class="card-anim delay-3">
@@ -239,7 +239,7 @@
     <rect x="24" y="332" width="383" height="124" fill="#2E2BFF" rx="24"/>
     <text x="48" y="362" class="label" fill="#FFFFFF" font-size="12">ACTIVE DAYS</text>
     <text x="48" y="422" class="number num-anim delay-6" fill="#FFFFFF" font-size="44">70</text>
-    <text x="190" y="418" class="text" fill="#FFFFFF" font-size="15" opacity="0.88">of 356 days</text>
+    <text x="190" y="418" class="text" fill="#FFFFFF" font-size="15" opacity="0.88">of 357 days</text>
   </g>
 
   <g class="card-anim delay-6">
