@@ -177,7 +177,7 @@
   <g class="card-anim delay-1">
     <rect x="24" y="24" width="383" height="240" rx="20" fill="#151519" stroke="#25252D"/>
     <text x="44" y="52" class="label" fill="#9A9AA3" font-size="12">ACTIVITY MIX</text>
-    <rect class="bar-x-anim" style="animation-delay: 0.12s" x="44" y="72" width="37" height="16" rx="3" fill="#C6F135"/><rect class="bar-x-anim" style="animation-delay: 0.18s" x="81" y="72" width="8" height="16" rx="3" fill="#FF6FB5"/><rect class="bar-x-anim" style="animation-delay: 0.24s" x="89" y="72" width="7" height="16" rx="3" fill="#B9A8F5"/><rect class="bar-x-anim" style="animation-delay: 0.3s" x="96" y="72" width="9" height="16" rx="3" fill="#2E2BFF"/><rect class="bar-x-anim" style="animation-delay: 0.36s" x="105" y="72" width="282" height="16" rx="3" fill="#9A9AA3"/>
+    <rect class="bar-x-anim" style="animation-delay: 0.12s" x="44" y="72" width="36" height="16" rx="3" fill="#C6F135"/><rect class="bar-x-anim" style="animation-delay: 0.18s" x="80" y="72" width="8" height="16" rx="3" fill="#FF6FB5"/><rect class="bar-x-anim" style="animation-delay: 0.24s" x="88" y="72" width="7" height="16" rx="3" fill="#B9A8F5"/><rect class="bar-x-anim" style="animation-delay: 0.3s" x="95" y="72" width="9" height="16" rx="3" fill="#2E2BFF"/><rect class="bar-x-anim" style="animation-delay: 0.36s" x="104" y="72" width="283" height="16" rx="3" fill="#9A9AA3"/>
     
       <circle cx="50" cy="110" r="5" fill="#C6F135"/>
       <text x="64" y="114" class="text" fill="#FFFFFF" font-size="14">Commits</text>
@@ -201,7 +201,7 @@
     
       <circle cx="50" cy="230" r="5" fill="#9A9AA3"/>
       <text x="64" y="234" class="text" fill="#FFFFFF" font-size="14">Other</text>
-      <text x="387" y="234" class="text" text-anchor="end" fill="#FFFFFF" font-size="14" font-weight="700">332</text>
+      <text x="387" y="234" class="text" text-anchor="end" fill="#FFFFFF" font-size="14" font-weight="700">338</text>
     
   </g>
   <g class="card-anim delay-2">
@@ -210,13 +210,13 @@
     
       <text x="443" y="80" class="text" fill="#9A9AA3" font-size="12" font-weight="500">Mon</text>
       <rect x="488" y="70" width="238" height="10" rx="4" fill="#1A1A1F"/>
-      <rect class="bar-x-anim" style="animation-delay: 0.18s" x="488" y="70" width="189" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
-      <text x="786" y="80" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">77</text>
+      <rect class="bar-x-anim" style="animation-delay: 0.18s" x="488" y="70" width="194" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
+      <text x="786" y="80" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">79</text>
     
       <text x="443" y="105" class="text" fill="#9A9AA3" font-size="12" font-weight="500">Tue</text>
       <rect x="488" y="95" width="238" height="10" rx="4" fill="#1A1A1F"/>
-      <rect class="bar-x-anim" style="animation-delay: 0.22999999999999998s" x="488" y="95" width="135" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
-      <text x="786" y="105" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">55</text>
+      <rect class="bar-x-anim" style="animation-delay: 0.22999999999999998s" x="488" y="95" width="145" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
+      <text x="786" y="105" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">59</text>
     
       <text x="443" y="130" class="text" fill="#C6F135" font-size="12" font-weight="700">Wed</text>
       <rect x="488" y="120" width="238" height="10" rx="4" fill="#1A1A1F"/>
@@ -244,5 +244,5 @@
       <text x="786" y="230" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">39</text>
     
   </g>
-  <text x="415" y="296" class="text" text-anchor="middle" fill="#FFFFFF" font-size="14">51% of your 2026 contributions landed in December</text>
+  <text x="415" y="296" class="text" text-anchor="middle" fill="#FFFFFF" font-size="14">52% of your 2026 contributions landed in December</text>
 </svg>
