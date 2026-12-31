@@ -177,7 +177,7 @@
   <g class="card-anim delay-1">
     <rect x="24" y="24" width="383" height="240" rx="20" fill="#151519" stroke="#25252D"/>
     <text x="44" y="52" class="label" fill="#9A9AA3" font-size="12">ACTIVITY MIX</text>
-    <rect class="bar-x-anim" style="animation-delay: 0.12s" x="44" y="72" width="36" height="16" rx="3" fill="#C6F135"/><rect class="bar-x-anim" style="animation-delay: 0.18s" x="80" y="72" width="8" height="16" rx="3" fill="#FF6FB5"/><rect class="bar-x-anim" style="animation-delay: 0.24s" x="88" y="72" width="7" height="16" rx="3" fill="#B9A8F5"/><rect class="bar-x-anim" style="animation-delay: 0.3s" x="95" y="72" width="9" height="16" rx="3" fill="#2E2BFF"/><rect class="bar-x-anim" style="animation-delay: 0.36s" x="104" y="72" width="283" height="16" rx="3" fill="#9A9AA3"/>
+    <rect class="bar-x-anim" style="animation-delay: 0.12s" x="44" y="72" width="35" height="16" rx="3" fill="#C6F135"/><rect class="bar-x-anim" style="animation-delay: 0.18s" x="79" y="72" width="8" height="16" rx="3" fill="#FF6FB5"/><rect class="bar-x-anim" style="animation-delay: 0.24s" x="87" y="72" width="7" height="16" rx="3" fill="#B9A8F5"/><rect class="bar-x-anim" style="animation-delay: 0.3s" x="94" y="72" width="9" height="16" rx="3" fill="#2E2BFF"/><rect class="bar-x-anim" style="animation-delay: 0.36s" x="103" y="72" width="284" height="16" rx="3" fill="#9A9AA3"/>
     
       <circle cx="50" cy="110" r="5" fill="#C6F135"/>
       <text x="64" y="114" class="text" fill="#FFFFFF" font-size="14">Commits</text>
@@ -201,7 +201,7 @@
     
       <circle cx="50" cy="230" r="5" fill="#9A9AA3"/>
       <text x="64" y="234" class="text" fill="#FFFFFF" font-size="14">Other</text>
-      <text x="387" y="234" class="text" text-anchor="end" fill="#FFFFFF" font-size="14" font-weight="700">343</text>
+      <text x="387" y="234" class="text" text-anchor="end" fill="#FFFFFF" font-size="14" font-weight="700">346</text>
     
   </g>
   <g class="card-anim delay-2">
@@ -210,37 +210,37 @@
     
       <text x="443" y="80" class="text" fill="#9A9AA3" font-size="12" font-weight="500">Mon</text>
       <rect x="488" y="70" width="238" height="10" rx="4" fill="#1A1A1F"/>
-      <rect class="bar-x-anim" style="animation-delay: 0.18s" x="488" y="70" width="188" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
+      <rect class="bar-x-anim" style="animation-delay: 0.18s" x="488" y="70" width="183" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
       <text x="786" y="80" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">79</text>
     
       <text x="443" y="105" class="text" fill="#9A9AA3" font-size="12" font-weight="500">Tue</text>
       <rect x="488" y="95" width="238" height="10" rx="4" fill="#1A1A1F"/>
-      <rect class="bar-x-anim" style="animation-delay: 0.22999999999999998s" x="488" y="95" width="145" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
+      <rect class="bar-x-anim" style="animation-delay: 0.22999999999999998s" x="488" y="95" width="141" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
       <text x="786" y="105" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">61</text>
     
       <text x="443" y="130" class="text" fill="#C6F135" font-size="12" font-weight="700">Wed</text>
       <rect x="488" y="120" width="238" height="10" rx="4" fill="#1A1A1F"/>
       <rect class="bar-x-anim" style="animation-delay: 0.28s" x="488" y="120" width="238" height="10" rx="4" fill="#C6F135" opacity="1"/>
-      <text x="786" y="130" class="text" text-anchor="end" fill="#C6F135" font-size="12" font-weight="700">100</text>
+      <text x="786" y="130" class="text" text-anchor="end" fill="#C6F135" font-size="12" font-weight="700">103</text>
     
       <text x="443" y="155" class="text" fill="#9A9AA3" font-size="12" font-weight="500">Thu</text>
       <rect x="488" y="145" width="238" height="10" rx="4" fill="#1A1A1F"/>
-      <rect class="bar-x-anim" style="animation-delay: 0.33s" x="488" y="145" width="95" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
+      <rect class="bar-x-anim" style="animation-delay: 0.33s" x="488" y="145" width="92" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
       <text x="786" y="155" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">40</text>
     
       <text x="443" y="180" class="text" fill="#9A9AA3" font-size="12" font-weight="500">Fri</text>
       <rect x="488" y="170" width="238" height="10" rx="4" fill="#1A1A1F"/>
-      <rect class="bar-x-anim" style="animation-delay: 0.38s" x="488" y="170" width="57" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
+      <rect class="bar-x-anim" style="animation-delay: 0.38s" x="488" y="170" width="55" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
       <text x="786" y="180" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">24</text>
     
       <text x="443" y="205" class="text" fill="#9A9AA3" font-size="12" font-weight="500">Sat</text>
       <rect x="488" y="195" width="238" height="10" rx="4" fill="#1A1A1F"/>
-      <rect class="bar-x-anim" style="animation-delay: 0.43s" x="488" y="195" width="105" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
+      <rect class="bar-x-anim" style="animation-delay: 0.43s" x="488" y="195" width="102" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
       <text x="786" y="205" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">44</text>
     
       <text x="443" y="230" class="text" fill="#9A9AA3" font-size="12" font-weight="500">Sun</text>
       <rect x="488" y="220" width="238" height="10" rx="4" fill="#1A1A1F"/>
-      <rect class="bar-x-anim" style="animation-delay: 0.48000000000000004s" x="488" y="220" width="93" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
+      <rect class="bar-x-anim" style="animation-delay: 0.48000000000000004s" x="488" y="220" width="90" height="10" rx="4" fill="#B9A8F5" opacity="0.55"/>
       <text x="786" y="230" class="text" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="500">39</text>
     
   </g>
